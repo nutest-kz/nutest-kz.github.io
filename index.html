@@ -261,6 +261,12 @@ body.exam #v-test{position:fixed;inset:0;z-index:7;background:#f3f7ff;color:#141
 .spl h1{margin:6px 0 0;font-size:clamp(30px,7vw,46px);line-height:1.05}.spl h1 span{color:#ffd54a}
 .spl p{margin:0;font-size:18px;opacity:.9}.spl .nm{font-size:22px;font-weight:800;opacity:1}
 .spl button{margin-top:10px;border:0;border-radius:14px;padding:15px 34px;font-size:18px;font-weight:700;background:#fff;color:#1e3a8a;cursor:pointer}
+
+.burger{display:none;margin-left:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 14px #0002}
+.burger span{display:block;height:3px;border-radius:2px;background:var(--ink);transition:transform .2s,width .2s}.burger span:first-child{width:24px}.burger span:last-child{width:16px;margin-left:-8px}
+header.open .burger span:first-child{transform:translateY(5px) rotate(45deg);width:22px}header.open .burger span:last-child{transform:translateY(-5px) rotate(-45deg);width:22px;margin-left:0}
+@media(max-width:760px){.burger{display:flex}header .bar{flex-wrap:nowrap}#mainNav{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 6px);flex-direction:column;gap:2px;margin:0;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px #0004}
+header.open #mainNav{display:flex}#mainNav a{font-size:18px;padding:12px 16px}header{position:sticky}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -268,7 +274,8 @@ body.exam #v-test{position:fixed;inset:0;z-index:7;background:#f3f7ff;color:#141
 <div class="splash" id="splash" role="dialog" aria-label="Қош келдіңіз"><div class="spl"><img src="img-author-nurbolat.jpg" alt="Нұрболат Үсенұлы" onerror="this.remove()"><h1><span>NU-TEST</span>-ке<br>қош келдіңіз!</h1><p class="nm">Нұрболат Үсенұлы</p><p>Физика пәнінің мұғалімі · ҰБТ-ға дайындық</p><button id="splB">Бастау →</button></div></div>
 <header><div class="bar">
 <a class="logo" href="#home"><i></i>NU-TEST</a>
-<nav><a href="#home" data-v="home">Басты</a><a href="#cab" data-v="cab">Кабинет</a><a href="#theory" data-v="theory">Теория</a><a href="#formulas" data-v="formulas">Формулалар</a><a href="#teacher" data-v="teacher" id="navT" class="hidden">Мұғалім</a></nav>
+<button class="burger" id="burger" aria-label="Мәзір" aria-expanded="false"><span></span><span></span></button>
+<nav id="mainNav"><a href="#home" data-v="home">Басты</a><a href="#cab" data-v="cab">Кабинет</a><a href="#theory" data-v="theory">Теория</a><a href="#formulas" data-v="formulas">Формулалар</a><a href="#teacher" data-v="teacher" id="navT" class="hidden">Мұғалім</a></nav>
 </div></header>
 <main>
 <section id="v-home">
@@ -6526,6 +6533,7 @@ function show(v){if(!views.includes(v))v='home';if(v==='teacher'&&!isT)v='home';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0)}
 function route(){show((location.hash||'#home').slice(1))}
 {const sp=$('splash'),hide=()=>{if(sp&&!sp.classList.contains('out')){sp.classList.add('out');setTimeout(()=>sp.remove(),600);try{sessionStorage.setItem('nu-spl','1')}catch(e){}}};let seen=false;try{seen=sessionStorage.getItem('nu-spl')==='1'}catch(e){}if(sp){if(seen||(location.hash&&location.hash!=='#home'))sp.remove();else{$('splB').onclick=hide;sp.onclick=e=>{if(e.target===sp)hide()};setTimeout(hide,6000)}}}
+{const hd=document.querySelector('header'),bg=$('burger');if(bg&&hd){bg.onclick=e=>{e.stopPropagation();const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};$('mainNav').addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!hd.contains(e.target)){hd.classList.remove('open');bg.setAttribute('aria-expanded','false')}})}}
 window.addEventListener('hashchange',route);
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 let mcb=null;function ask(t,cb,one){$('mText').textContent=t;mcb=cb;$('mNo').classList.toggle('hidden',!!one);$('mYes').textContent=one?'Түсінікті':'Иә';$('modal').classList.add('on')}
@@ -6618,10 +6626,13 @@ $('finish').onclick=confirmFinish;
 function grade(q,a){if(q.k==='c'){if(!a.some(v=>v!=null))return 0;const err=q.a.filter((x,i)=>a[i]!==x).length;return err===0?2:err===1?1:0}if(!a.length)return 0;if(q.k==='s')return a[0]===q.a[0]?1:0;const err=q.a.filter(x=>!a.includes(x)).length+a.filter(x=>!q.a.includes(x)).length;return err===0?2:err===1?1:0}
 /* anti-cheat */
 ['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(TS||e.target.closest&&e.target.closest('#v-result,#v-test'))e.preventDefault()}));
-let away=false;
-function leave(){if(!TS||away)return;away=true;TS.v++;$('v-test').classList.add('blur')}
-function back(){if(!TS||!away)return;away=false;if(TS.v>=2){finish(true);return}renderQ();ask(`Сіз тесттен шықтыңыз (${TS.v}/2). Бұл мұғалімге тіркелді. 2 рет шықсаңыз, тест аяқталады.`,()=>$('v-test').classList.remove('blur'),1)}
+let away=false,awayAt=0,awayT=null;const AWAY_MAX=5000;
+function leave(){if(!TS||away)return;away=true;awayAt=Date.now();TS.v++;$('v-test').classList.add('blur');clearTimeout(awayT);
+ if(TS.v>=2){TS.why='2';finish(true);away=false;return}
+ awayT=setTimeout(()=>{if(TS&&away){TS.why='5';away=false;finish(true)}},AWAY_MAX)}
+function back(){clearTimeout(awayT);if(!TS||!away)return;away=false;if(Date.now()-awayAt>AWAY_MAX){TS.why='5';finish(true);return}if(TS.v>=2){TS.why='2';finish(true);return}renderQ();ask(`Сіз тесттен шықтыңыз (${TS.v}/2). Бұл мұғалімге тіркелді. Тағы бір рет шықсаңыз немесе 5 секундтан ұзақ шығып тұрсаңыз, тест бірден аяқталады.`,()=>$('v-test').classList.remove('blur'),1)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else back()});
+window.addEventListener('beforeunload',e=>{if(TS){e.preventDefault();e.returnValue='Тест әлі аяқталған жоқ!';return e.returnValue}});
 if(!isPhone()){window.addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())leave()},150));window.addEventListener('focus',back)}
 
 
@@ -6677,7 +6688,7 @@ async function finish(auto){if(!TS)return;clearInterval(tick);$('calc').classLis
  const att={...(t.mode==='full'||t.mode==='th'?{vn:t.vn,pc:t.pc,vid:t.vid}:{}),d:Date.now(),m:t.mode,t:t.topic,sb:t.sb,lv:t.lv,s,x,b,sec:Math.round((Date.now()-t.startT)/1000),v:t.v,auto:auto===true?1:0,l:t.w.l};if(t.hw)att.hw=t.hw;if(t.ex)att.ex=t.ex;if(t.mode!=='full'&&t.mode!=='th')try{nuTrack(rev,t)}catch(e){}if(t.mode==='ubt'&&!t.w.t){try{okAdd(t.w,rev.filter(r=>r.g===r.mx).map(r=>qKey(r.q)))}catch(e){}}
  const h=ls.get('nu-hist',[]);h.unshift(att);ls.set('nu-hist',h.slice(0,40));renderHist();
  lastRes={att,rev,w:t.w,code:encode({l:t.w.l,n:t.w.n,c:t.w.c,a:att}),saved:null,sent:false};if(SHEET_URL&&!t.w.t){const u=ls.get('nu-unsent',[]);u.unshift({code:lastRes.code,l:t.w.l,lb:label(att),s:att.s,x:att.x,d:att.d});ls.set('nu-unsent',u.slice(0,20))}if(SHEET_URL&&!t.w.t){lastRes.sending=true;autoSend(lastRes.code).then(ok=>{if(lastRes&&lastRes.code){lastRes.sending=false;if(ok)lastRes.sent=true;renderResult();renderUnsent()}})}renderResult();go('result');renderHist();
- if(auto===true)ask('Сіз тесттен 2 рет шықтыңыз, сондықтан тест аяқталды. Бұл мұғалімге көрінеді.',null,1);
+ if(auto===true)ask(t.why==='5'?'Сіз тесттен 5 секундтан ұзақ шығып кеттіңіз, сондықтан тест аяқталды. Нәтиже мұғалімге жіберілді.':'Сіз тесттен 2 рет шықтыңыз, сондықтан тест аяқталды. Нәтиже мұғалімге жіберілді.',null,1);
  if(t.w.t){lastRes.saved=false;renderResult();return}
  lastRes.saved=await saveDb(t.w,att);if(lastRes.saved===true){markSent(lastRes.code);renderUnsent()}renderResult()}
 async function saveDb(w,att){if(!db||!uid)return false;
