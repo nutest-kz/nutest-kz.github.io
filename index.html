@@ -253,10 +253,19 @@ body.exam #v-test{position:fixed;inset:0;z-index:7;background:#f3f7ff;color:#141
 .acg button.e{background:#fff7ed;border-color:#fdba74}.acg button.e span{color:#c2410c}.acg button.c{outline:2px solid #2563eb}
 .sim{margin-top:10px;padding:12px;border:1.5px dashed var(--blue);border-radius:12px;background:var(--blueS)}
 .sim .simh{font-weight:700;margin-bottom:6px}.sim .opt{cursor:pointer}.sim .opt.ok{cursor:default}.sim .row{gap:8px;margin-top:8px}
+
+.splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 30% 20%,#3b82f6,#1e3a8a 70%);color:#fff;transition:opacity .5s}
+.splash.out{opacity:0;pointer-events:none}
+.spl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:520px}
+.spl img{width:min(220px,52vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid #ffffff40;box-shadow:0 20px 60px #0006}
+.spl h1{margin:6px 0 0;font-size:clamp(30px,7vw,46px);line-height:1.05}.spl h1 span{color:#ffd54a}
+.spl p{margin:0;font-size:18px;opacity:.9}.spl .nm{font-size:22px;font-weight:800;opacity:1}
+.spl button{margin-top:10px;border:0;border-radius:14px;padding:15px 34px;font-size:18px;font-weight:700;background:#fff;color:#1e3a8a;cursor:pointer}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="splash" id="splash" role="dialog" aria-label="Қош келдіңіз"><div class="spl"><img src="img-author-nurbolat.jpg" alt="Нұрболат Үсенұлы" onerror="this.remove()"><h1><span>NU-TEST</span>-ке<br>қош келдіңіз!</h1><p class="nm">Нұрболат Үсенұлы</p><p>Физика пәнінің мұғалімі · ҰБТ-ға дайындық</p><button id="splB">Бастау →</button></div></div>
 <header><div class="bar">
 <a class="logo" href="#home"><i></i>NU-TEST</a>
 <nav><a href="#home" data-v="home">Басты</a><a href="#cab" data-v="cab">Кабинет</a><a href="#theory" data-v="theory">Теория</a><a href="#formulas" data-v="formulas">Формулалар</a><a href="#teacher" data-v="teacher" id="navT" class="hidden">Мұғалім</a></nav>
@@ -6516,6 +6525,7 @@ function show(v){if(!views.includes(v))v='home';if(v==='teacher'&&!isT)v='home';
  views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));document.body.classList.toggle('exam',v==='test');
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0)}
 function route(){show((location.hash||'#home').slice(1))}
+{const sp=$('splash'),hide=()=>{if(sp&&!sp.classList.contains('out')){sp.classList.add('out');setTimeout(()=>sp.remove(),600);try{sessionStorage.setItem('nu-spl','1')}catch(e){}}};let seen=false;try{seen=sessionStorage.getItem('nu-spl')==='1'}catch(e){}if(sp){if(seen||(location.hash&&location.hash!=='#home'))sp.remove();else{$('splB').onclick=hide;sp.onclick=e=>{if(e.target===sp)hide()};setTimeout(hide,6000)}}}
 window.addEventListener('hashchange',route);
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 let mcb=null;function ask(t,cb,one){$('mText').textContent=t;mcb=cb;$('mNo').classList.toggle('hidden',!!one);$('mYes').textContent=one?'Түсінікті':'Иә';$('modal').classList.add('on')}
@@ -7187,7 +7197,7 @@ async function startTheory(which,btn){const w=who();if(!w||!PK||!PAID.th)return;
  const N=PAID.th.names,vn=which==='mix'?'Аралас':N[+which],min=which==='mix'?50:Math.ceil(src.length*1.25);
  ask(`Теориялық тест · ${vn}: ${src.length} сұрақ, ${min} минут. Бастайсыз ба?`,()=>{
   const qs=src.map(q=>({t:N[q.s],pd:1,no:q.no,k:q.k,q:'',img:q.im.map(i=>D.img[i]),ex:'',o:Array(q.n).fill(''),a:q.a,lv:0,ord:[...Array(q.n).keys()]}));
-  TS={mode:'th',vid:'th-'+which,vn:'Теория · '+vn,pc:String(PL).split('|')[1]||'',topic:'',sb:'',lv:0,qs,ans:qs.map(()=>[]),i:0,startT:Date.now(),end:Date.now()+min*60000,w,v:0};
+  TS={mode:'th',vid:'th-'+which,vn:'Теория · '+vn,pc:String(PL).split('|')[1]||'',topic:'Теориялық тест: '+vn,sb:'',lv:0,qs,ans:qs.map(()=>[]),i:0,startT:Date.now(),end:Date.now()+min*60000,w,v:0};
   clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test')})}
 async function startFull(id,btn){const w=who();if(!w||!PK)return;const v=PAID.v.find(x=>x.id===id);if(!v)return;
  if(!PV[id]){const old=btn.textContent;btn.disabled=true;btn.textContent='Жүктелуде…';
@@ -7197,7 +7207,7 @@ async function startFull(id,btn){const w=who();if(!w||!PK)return;const v=PAID.v.
  const D=PV[id];
  ask(`${v.name}: 5 пән, 120 сұрақ, 140 балл, 240 минут. Тестті бастайсыз ба?`,()=>{
   const qs=D.qs.map(q=>({t:D.sn[q.s],pd:1,no:q.no,k:q.k,q:'',img:q.im.map(i=>D.img[i]),ex:q.ex||'',o:q.k==='c'?['1','2','3','4']:Array(q.n).fill(''),L:q.k==='c'?['A','B']:undefined,a:q.a,lv:0,ord:[...Array(q.k==='c'?4:q.n).keys()]}));
-  TS={mode:'full',vid:id,vn:v.name,pc:String(PL).split('|')[1]||'',topic:'',sb:'',lv:0,qs,ans:qs.map(q=>q.k==='c'?q.L.map(()=>null):[]),i:0,startT:Date.now(),end:Date.now()+240*60000,w,v:0};
+  TS={mode:'full',vid:id,vn:v.name,pc:String(PL).split('|')[1]||'',topic:'Толық ҰБТ: '+v.name,sb:'',lv:0,qs,ans:qs.map(q=>q.k==='c'?q.L.map(()=>null):[]),i:0,startT:Date.now(),end:Date.now()+240*60000,w,v:0};
   clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
   ask('Тест басталды. Басқа қосымшаға шықпаңыз: әр шығу мұғалімге тіркеледі, 2 рет шықсаңыз тест аяқталады.',null,1)})}
 document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img.pq');if(im){const q=im.parentElement;$('zovB').innerHTML=[...q.querySelectorAll('img.pq')].map(x=>`<img src="${x.src}" alt="" draggable="false">`).join('');$('zov').classList.add('on');$('zov').scrollTo(0,0)}});$('zovX').onclick=()=>$('zov').classList.remove('on');
