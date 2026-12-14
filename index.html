@@ -271,6 +271,15 @@ header.open #mainNav{display:flex}#mainNav a{font-size:18px;padding:12px 16px}he
 .wacard{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;text-decoration:none;box-shadow:0 10px 24px #128c7e40}
 .wacard:hover{filter:brightness(1.05)}.waic{flex:none;width:52px;height:52px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
 .wat{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.wat b{font-size:17px}.wat span{font-size:14px;opacity:.92}.wat .wan{font-weight:700;opacity:1;letter-spacing:.3px}.waar{font-size:22px;font-weight:700}
+.twh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.twtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}.twtabs button{flex:none;border:1px solid #d6dcef;background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;color:inherit}.twtabs button.on{background:#1f3bb3;color:#fff;border-color:#1f3bb3}
+#twKn:not(:empty){background:#e05656;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px}
+.twf{display:flex;gap:8px;flex-wrap:wrap}.twf select,.twf input{flex:1;min-width:140px}
+.twstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.twstat div{background:#fff;border:1px solid #e3e7f2;border-radius:14px;padding:12px 14px}.twstat b{display:block;font-size:24px;color:#1f3bb3}.twstat span{font-size:13px;color:#667}
+.twtw{overflow-x:auto}.twt{border-collapse:collapse;width:100%;font-size:14px}.twt th{background:#f0f3fb;text-align:left;padding:8px;font-size:13px;white-space:nowrap}.twt td{padding:8px;border-bottom:1px solid #edf0f7;vertical-align:top}.twt .m{color:#778;font-size:12px}.twt a{cursor:pointer;color:#1f3bb3;font-weight:600}
+.pc{display:inline-block;min-width:46px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:700}.pc.g{background:#e3f6ea;color:#1d8a52}.pc.y{background:#fff4d6;color:#9a6a00}.pc.r{background:#fdecec;color:#c03a3a}
+.kk{border:1px solid #e3e7f2;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.kk .kt{flex:1;min-width:200px}.kk.done{opacity:.6}
+.kickbar{position:sticky;top:0;z-index:50;background:#fff4d6;border-bottom:2px solid #f0c24b;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}.kickbar .kt{flex:1;min-width:200px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -279,7 +288,7 @@ header.open #mainNav{display:flex}#mainNav a{font-size:18px;padding:12px 16px}he
 <header><div class="bar">
 <a class="logo" href="#home"><i></i>NU-TEST</a>
 <button class="burger" id="burger" aria-label="Мәзір" aria-expanded="false"><span></span><span></span></button>
-<nav id="mainNav"><a href="#home" data-v="home">Басты</a><a href="#cab" data-v="cab">Кабинет</a><a href="#theory" data-v="theory">Теория</a><a href="#formulas" data-v="formulas">Формулалар</a><a href="#teacher" data-v="teacher" id="navT" class="hidden">Мұғалім</a></nav>
+<nav id="mainNav"><a href="#home" data-v="home">Басты</a><a href="#cab" data-v="cab">Кабинет</a><a href="#theory" data-v="theory">Теория</a><a href="#formulas" data-v="formulas">Формулалар</a><a href="#teacher" data-v="teacher" id="navT" class="hidden">Мұғалім</a><a href="#tw" data-v="tw" id="navTW" class="hidden">👨‍🏫 Мұғалім</a></nav>
 </div></header>
 <main>
 <section id="v-home">
@@ -359,6 +368,15 @@ header.open #mainNav{display:flex}#mainNav a{font-size:18px;padding:12px 16px}he
 <div id="flist" class="grid"></div>
 </section>
 
+<section id="v-tw" class="hidden">
+<div class="twh"><div><h1 style="margin:0">👨‍🏫 Мұғалім кабинеті</h1><p class="mut sm" style="margin:4px 0 0" id="twUpd">Жүктелуде…</p></div><div class="row"><button class="btn" id="twRef">↻ Жаңарту</button><button class="btn" id="twOut">Шығу</button></div></div>
+<div class="twtabs" id="twTabs"><button data-tw="live" class="on">🟢 Қазір</button><button data-tw="kick">⛔ Шығарылғандар <span id="twKn"></span></button><button data-tw="res">📊 Нәтижелер</button><button data-tw="st">👥 Оқушылар</button><button data-tw="acc">🔑 Логиндер</button></div>
+<div id="twP-live" class="twp"><div class="card"><div id="twLive"><p class="mut sm" style="margin:0">Жүктелуде…</p></div><p class="sm mut" style="margin:10px 0 0">Тізім әр 15 секунд сайын өзі жаңарады.</p></div></div>
+<div id="twP-kick" class="twp hidden"><div class="card"><p class="sm mut" style="margin-top:0">Ереже бұзып (2 рет шығып немесе 5 секундтан көп жоқ болып) тесті тоқтатылған оқушылар. <b>▶ Жалғастыру</b> — оқушы тоқтаған жерінен, қалған уақытымен жалғастырады. <b>🔁 Қайта тапсыру</b> — тест басынан, толық уақытпен басталады. Оқушының экранында 10 секунд ішінде ашылады.</p><div id="twKick"></div></div></div>
+<div id="twP-res" class="twp hidden"><div class="twstat" id="twStat"></div><div class="card"><div class="twf"><select id="twG"><option value="">Барлық топ</option></select><select id="twD"><option value="1">Бүгін</option><option value="2">Кеше</option><option value="7" selected>Соңғы 7 күн</option><option value="30">Соңғы 30 күн</option><option value="0">Барлығы</option></select><select id="twT"><option value="">Барлық тест</option></select><input id="twQ" placeholder="Оқушы аты немесе логин…"></div><div id="twRes" style="margin-top:12px"></div></div></div>
+<div id="twP-st" class="twp hidden"><div class="card"><div class="twf"><select id="twG2"><option value="">Барлық топ</option></select><select id="twD2"><option value="7">Соңғы 7 күн</option><option value="30" selected>Соңғы 30 күн</option><option value="0">Барлығы</option></select></div><div id="twSt" style="margin-top:12px"></div></div></div>
+<div id="twP-acc" class="twp hidden"><div class="card"><p class="sm mut" style="margin-top:0">Жаңа оқушыға логин мен құпиясөз беру. Топты таңдап, нөмірін жазыңыз — құпиясөз өзі шығады. Құпиясөздер ешқашан өзгермейді.</p><div class="twf"><select id="twAG"></select><input id="twAN" type="number" min="1" max="99" value="1" style="max-width:90px"><button class="btn p" id="twAB">Көрсету</button></div><div id="twAOut" style="margin-top:12px"></div><h3 style="margin:18px 0 6px">Тіркелген оқушылар</h3><input id="twAQ" placeholder="Аты немесе логин…"><div id="twAList" style="margin-top:10px"></div></div></div>
+</section>
 <section id="v-teacher" class="hidden">
 <h1>Мұғалім бөлімі</h1>
 <p class="mut">Оқушылардың нәтижесі, сыныптың әлсіз тақырыптары, өз сұрақтарыңыз.</p>
@@ -6531,14 +6549,15 @@ const isPhone=()=>/Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent)||
 const fmtD=d=>new Date(d).toLocaleString('kk-KZ',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 
 /* ---------- navigation ---------- */
-const views=['home','cab','test','result','theory','formulas','teacher'];
-function show(v){if(!views.includes(v))v='home';if(v==='teacher'&&!isT)v='home';if(v==='test'&&!TS)v='home';if(v==='result'&&!lastRes)v='home';
+const views=['home','cab','test','result','theory','formulas','teacher','tw'];
+function show(v){if(!views.includes(v))v='home';if(v==='teacher'&&!isT)v='home';if(v==='tw'&&!ls.get('nu-tw',''))v='home';if(v==='test'&&!TS)v='home';if(v==='result'&&!lastRes)v='home';
  if(TS&&v!=='test')v='test';
  views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));document.body.classList.toggle('exam',v==='test');
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0)}
 function route(){show((location.hash||'#home').slice(1))}
 {const sp=$('splash'),hide=()=>{if(sp&&!sp.classList.contains('out')){sp.classList.add('out');setTimeout(()=>sp.remove(),600);try{sessionStorage.setItem('nu-spl','1')}catch(e){}}};let seen=false;try{seen=sessionStorage.getItem('nu-spl')==='1'}catch(e){}if(sp){if(seen||(location.hash&&location.hash!=='#home'))sp.remove();else{$('splB').onclick=hide;sp.onclick=e=>{if(e.target===sp)hide()};setTimeout(hide,6000)}}}
 {const hd=document.querySelector('header'),bg=$('burger');if(bg&&hd){bg.onclick=e=>{e.stopPropagation();const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};$('mainNav').addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!hd.contains(e.target)){hd.classList.remove('open');bg.setAttribute('aria-expanded','false')}})}}
+window.nuResume=t=>{TS=t;clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test')};
 window.addEventListener('hashchange',route);
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 let mcb=null;function ask(t,cb,one){$('mText').textContent=t;mcb=cb;$('mNo').classList.toggle('hidden',!!one);$('mYes').textContent=one?'Түсінікті':'Иә';$('modal').classList.add('on')}
@@ -6552,6 +6571,7 @@ function renderMe(){try{renderFixBan()}catch(e){}const w=who();$('loginCard').cl
  if(w){$('meName').textContent=w.n;$('meCls').textContent=(w.c&&w.c!=='—'?w.c+' сынып · ':'')+'логин: '+w.l;$('logout').classList.toggle('hidden',!!w.t)}}
 ['lgN','lgL','lgP'].forEach(id=>$(id).addEventListener('focus',()=>setTimeout(()=>{try{$('lgB').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},350)));
 $('loginF').onsubmit=async e=>{e.preventDefault();const l=normL($('lgL').value),p=lat($('lgP').value),m=$('lgMsg');m.textContent='';
+ if(l==='mugalim'||l==='мұғалім'||l==='mұғалім'){if(window.nuTeacherLogin)window.nuTeacherLogin($('lgP').value,m);return}
  if(!l||!p||!$('lgN').value.trim()){m.textContent='Аты-жөніңізді, логин мен құпиясөзді жазыңыз.';return}
  if(p!==passFor(l)){m.textContent='Логин немесе құпиясөз қате.';return}
  $('lgB').disabled=true;$('lgB').textContent='Тексерілуде…';await Promise.race([ready,new Promise(r=>setTimeout(r,10000))]);$('lgB').disabled=false;$('lgB').textContent='Кіру';
@@ -6693,7 +6713,7 @@ async function finish(auto){if(!TS)return;clearInterval(tick);$('calc').classLis
  const att={...(t.mode==='full'||t.mode==='th'?{vn:t.vn,pc:t.pc,vid:t.vid}:{}),d:Date.now(),m:t.mode,t:t.topic,sb:t.sb,lv:t.lv,s,x,b,sec:Math.round((Date.now()-t.startT)/1000),v:t.v,auto:auto===true?1:0,l:t.w.l};if(t.hw)att.hw=t.hw;if(t.ex)att.ex=t.ex;if(t.mode!=='full'&&t.mode!=='th')try{nuTrack(rev,t)}catch(e){}if(t.mode==='ubt'&&!t.w.t){try{okAdd(t.w,rev.filter(r=>r.g===r.mx).map(r=>qKey(r.q)))}catch(e){}}
  const h=ls.get('nu-hist',[]);h.unshift(att);ls.set('nu-hist',h.slice(0,40));renderHist();
  lastRes={att,rev,w:t.w,code:encode({l:t.w.l,n:t.w.n,c:t.w.c,a:att}),saved:null,sent:false};if(SHEET_URL&&!t.w.t){const u=ls.get('nu-unsent',[]);u.unshift({code:lastRes.code,l:t.w.l,lb:label(att),s:att.s,x:att.x,d:att.d});ls.set('nu-unsent',u.slice(0,20))}if(SHEET_URL&&!t.w.t){lastRes.sending=true;autoSend(lastRes.code).then(ok=>{if(lastRes&&lastRes.code){lastRes.sending=false;if(ok)lastRes.sent=true;renderResult();renderUnsent()}})}renderResult();go('result');renderHist();
- if(auto===true)ask(t.why==='5'?'Сіз тесттен 5 секундтан ұзақ шығып кеттіңіз, сондықтан тест аяқталды. Нәтиже мұғалімге жіберілді.':'Сіз тесттен 2 рет шықтыңыз, сондықтан тест аяқталды. Нәтиже мұғалімге жіберілді.',null,1);
+ if(auto===true){try{window.nuKick&&window.nuKick(t)}catch(e){}ask((t.why==='5'?'Сіз тесттен 5 секундтан ұзақ шығып кеттіңіз, сондықтан тест аяқталды.':'Сіз тесттен 2 рет шықтыңыз, сондықтан тест аяқталды.')+' Нәтиже мұғалімге жіберілді. Мұғалім рұқсат берсе, тестті жалғастыра аласыз — беттің жоғарғы жағындағы сары жолақты қараңыз.',null,1)}
  if(t.w.t){lastRes.saved=false;renderResult();return}
  lastRes.saved=await saveDb(t.w,att);if(lastRes.saved===true){markSent(lastRes.code);renderUnsent()}renderResult()}
 async function saveDb(w,att){if(!db||!uid)return false;
@@ -7234,6 +7254,119 @@ const _rm=renderMe;renderMe=function(){_rm.apply(this,arguments);try{renderPaid(
 window.addEventListener('hashchange',()=>{if((location.hash||'#home')==='#home')renderPaid()});
 renderPaid();
 }
+/* ================= Мұғалім кабинеті (сайт ішінде) + шығарылғандарға рұқсат ================= */
+(function(){
+const e_=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let jn=0;
+function jp(q,ms){return new Promise((res,rej)=>{const cb='__nuJ'+(++jn)+Date.now().toString(36);const s=document.createElement('script');const tm=setTimeout(()=>{cl();rej(new Error('timeout'))},ms||20000);
+ function cl(){clearTimeout(tm);try{delete window[cb]}catch(x){}s.remove()}window[cb]=d=>{cl();res(d)};s.onerror=()=>{cl();rej(new Error('net'))};s.src=SHEET_URL+'?'+q+'&cb='+cb+'&_='+Date.now();document.head.appendChild(s)})}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const tok=()=>ls.get('nu-tw','');
+const fmtD=ms=>{const d=new Date(ms);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes())};
+const pcC=p=>p>=0.7?'g':p>=0.45?'y':'r';
+const WHY={'2':'2 рет шықты','5':'5 секундтан көп жоқ болды'};
+
+/* ---- навигация ---- */
+function navUp(){const a=$('navTW');if(a)a.classList.toggle('hidden',!tok())}
+window.nuTWok=()=>!!tok();
+navUp();
+
+/* ---- кіру: логин mugalim ---- */
+window.nuTeacherLogin=async function(p,m){m.textContent='Тексерілуде…';
+ try{const h=await sha(p.trim());const d=await jp('who=res&k='+h,25000);
+  if(d&&d.err){m.textContent='Мұғалім құпиясөзі қате.';return}
+  ls.set('nu-tw',h);TW.data=d;TW.at=Date.now();m.textContent='';$('lgP').value='';navUp();location.hash='tw'}
+ catch(err){m.textContent='Байланыс жоқ. Интернетті тексеріп, қайта көріңіз.'}};
+
+/* ---- мұғалім кабинеті ---- */
+const TW={data:null,at:0,live:null,tab:'live',loading:false};
+function grpOpts(sel,extra){const el=$(sel);if(!el)return;const cur=el.value;const gs=[...new Set(GROUPS.map(g=>g[0]).concat(extra||[]))].filter(Boolean);el.innerHTML=(el.id==='twAG'?'':'<option value="">Барлық топ</option>')+gs.map(g=>`<option${g===cur?' selected':''}>${e_(g)}</option>`).join('')}
+async function loadRes(force){if(!tok()||TW.loading)return;if(!force&&TW.data&&Date.now()-TW.at<60000){drawAll();return}
+ TW.loading=true;$('twUpd').textContent='Нәтижелер жүктелуде…';
+ try{const d=await jp('who=res&k='+tok(),30000);if(d&&d.err){ls.del('nu-tw');navUp();location.hash='home';return}TW.data=d;TW.at=Date.now()}
+ catch(e){$('twUpd').textContent='Байланыс жоқ — қайта көріңіз.'}finally{TW.loading=false}drawAll()}
+async function loadLive(){if(!tok()||location.hash!=='#tw')return;try{TW.live=await jp('who=live',15000)}catch(e){}drawLive();drawKick()}
+function drawAll(){if(!TW.data)return;const rs=TW.data.rows||[];$('twUpd').textContent='Барлық нәтиже: '+rs.length+' · жаңартылды '+fmtD(TW.at);
+ const gs=[...new Set(rs.map(r=>r[1]))];grpOpts('twG',gs);grpOpts('twG2',gs);grpOpts('twAG');
+ const ts=[...new Set(rs.map(r=>r[4]))].filter(Boolean).sort(),tc=$('twT').value;$('twT').innerHTML='<option value="">Барлық тест</option>'+ts.map(t=>`<option${t===tc?' selected':''}>${e_(t)}</option>`).join('');
+ drawRes();drawSt();drawAcc()}
+function since(v){v=+v;if(!v)return 0;const d=new Date();d.setHours(0,0,0,0);return d.getTime()-(v-1)*864e5}
+function filt(g,dv,t,q){const rs=TW.data?TW.data.rows||[]:[];const f=since(dv),to=+dv===2?(()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()})():Infinity;q=String(q||'').trim().toLowerCase();
+ return rs.filter(r=>(!g||r[1]===g)&&r[0]>=f&&r[0]<to&&(!t||r[4]===t)&&(!q||String(r[2]).toLowerCase().includes(q)||String(r[3]).toLowerCase().includes(q)))}
+let resLim=150;
+function drawRes(){const box=$('twRes');if(!box||!TW.data)return;const R=filt($('twG').value,$('twD').value,$('twT').value,$('twQ').value).sort((a,b)=>b[0]-a[0]);
+ const n=R.length,avg=n?R.reduce((s,r)=>s+(r[6]?r[5]/r[6]:0),0)/n:0,stu=new Set(R.map(r=>r[3])).size,auto=R.filter(r=>String(r[10]).includes('тоқтатылды')).length;
+ $('twStat').innerHTML=`<div><b>${n}</b><span>тест тапсырылды</span></div><div><b>${stu}</b><span>оқушы</span></div><div><b>${Math.round(avg*100)}%</b><span>орташа нәтиже</span></div><div><b>${auto}</b><span>ереже бұзып тоқтатылған</span></div>`;
+ if(!n){box.innerHTML='<p class="mut">Бұл сүзгі бойынша нәтиже жоқ.</p>';return}
+ box.innerHTML='<div class="twtw"><table class="twt"><tr><th>Күні</th><th>Оқушы</th><th>Тест</th><th>Балл</th><th>⏱</th><th>Шығу</th></tr>'+R.slice(0,resLim).map(r=>{const p=r[6]?r[5]/r[6]:0;return`<tr><td class="m">${fmtD(r[0])}</td><td><a data-twq="${e_(r[3])}">${e_(r[2])}</a><div class="m">${e_(r[1])} · ${e_(r[3])}</div></td><td>${e_(r[4])}${r[11]?'<div class="m">'+e_(r[11])+'</div>':''}${r[10]?'<div class="m" style="color:#c03a3a">'+e_(r[10])+'</div>':''}</td><td><span class="pc ${pcC(p)}">${r[5]}/${r[6]}</span><div class="m">${Math.round(p*100)}%</div></td><td class="m">${r[8]} мин</td><td>${r[7]?'⚠️ '+r[7]:'0'}</td></tr>`}).join('')+'</table></div>'+(n>resLim?`<button class="btn w" id="twMore" style="margin-top:10px">Тағы көрсету (${n-resLim})</button>`:'')}
+function drawSt(){const box=$('twSt');if(!box||!TW.data)return;const R=filt($('twG2').value,$('twD2').value,'','');const by={};
+ R.forEach(r=>{const k=String(r[3]).toLowerCase();const o=by[k]=by[k]||{n:r[2],g:r[1],l:r[3],c:0,p:0,best:0,last:0,v:0};const p=r[6]?r[5]/r[6]:0;o.c++;o.p+=p;o.best=Math.max(o.best,p);o.last=Math.max(o.last,r[0]);o.v+=r[7]?1:0});
+ const g=$('twG2').value;const roster=(TW.data.st||[]).filter(s=>!g||s[1]===g);roster.forEach(s=>{const k=String(s[2]).toLowerCase();if(!by[k])by[k]={n:s[0],g:s[1],l:s[2],c:0,p:0,best:0,last:0,v:0}});
+ const L=Object.values(by).sort((a,b)=>(b.c?b.p/b.c:-1)-(a.c?a.p/a.c:-1));
+ if(!L.length){box.innerHTML='<p class="mut">Нәтиже жоқ.</p>';return}
+ box.innerHTML='<div class="twtw"><table class="twt"><tr><th>№</th><th>Оқушы</th><th>Тест саны</th><th>Орташа</th><th>Ең жақсы</th><th>Соңғы тест</th></tr>'+L.map((o,i)=>`<tr><td>${o.c?(['🥇','🥈','🥉'][i]||i+1):'—'}</td><td><a data-twq="${e_(o.l)}">${e_(o.n)}</a><div class="m">${e_(o.g)} · ${e_(o.l)}</div></td><td>${o.c||'<span style="color:#c03a3a">❌ 0</span>'}${o.v?'<div class="m">⚠️ '+o.v+' рет шыққан</div>':''}</td><td>${o.c?`<span class="pc ${pcC(o.p/o.c)}">${Math.round(o.p/o.c*100)}%</span>`:''}</td><td>${o.c?Math.round(o.best*100)+'%':''}</td><td class="m">${o.last?fmtD(o.last):'—'}</td></tr>`).join('')+'</table></div>'}
+function drawAcc(){const box=$('twAList');if(!box)return;const q=String($('twAQ').value||'').trim().toLowerCase();const st=(TW.data&&TW.data.st)||[];
+ const L=st.filter(s=>!q||s[0].toLowerCase().includes(q)||s[2].toLowerCase().includes(q)).slice(0,200);
+ box.innerHTML=L.length?'<div class="twtw"><table class="twt"><tr><th>Оқушы</th><th>Логин</th><th>Құпиясөз</th></tr>'+L.map(s=>`<tr><td>${e_(s[0])}<div class="m">${e_(s[1])}</div></td><td><b>${e_(s[2])}</b></td><td><b>${e_(passFor(normL(s[2])))}</b></td></tr>`).join('')+'</table></div>':'<p class="mut sm">Тізім бос.</p>'}
+function accShow(){const g=$('twAG').value,n=Math.max(1,Math.min(99,+$('twAN').value||1));const gp=(GROUPS.find(x=>x[0]===g)||[])[1];if(!gp)return;const l=gp+'-'+String(n).padStart(2,'0'),p=passFor(l);
+ const txt=`NU-TEST платформасы\nСайт: https://nutest-kz.github.io\nЛогин: ${l}\nҚұпиясөз: ${p}`;
+ $('twAOut').innerHTML=`<div class="kk"><div class="kt"><div class="sm mut">${e_(g)}</div><div style="font-size:18px">Логин: <b>${l}</b></div><div style="font-size:18px">Құпиясөз: <b>${e_(p)}</b></div></div><button class="btn p" id="twACp">📋 Көшіру</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp-қа жіберу</a></div>`;
+ $('twACp').onclick=()=>{try{navigator.clipboard.writeText(txt);$('twACp').textContent='✓ Көшірілді'}catch(e){}}}
+function drawLive(){const box=$('twLive');if(!box)return;const d=TW.live;if(!d){box.innerHTML='<p class="mut sm" style="margin:0">Байланыс жоқ, қайта көріңіз.</p>';return}
+ const L=(d.list||[]).slice().sort((a,b)=>(a.c+a.n).localeCompare(b.c+b.n));
+ box.innerHTML=`<p style="margin:0 0 10px"><b>Қазір тест тапсырып отырғандар: ${L.length}</b></p>`+(L.length?'<div class="twtw"><table class="twt"><tr><th>Оқушы</th><th>Тест</th><th>Сұрақ</th><th>Уақыт</th><th>Шығу</th></tr>'+L.map(x=>`<tr><td><b>${e_(x.n)}</b><div class="m">${e_(x.c)}</div></td><td>${e_(x.t)}</td><td>${x.i}/${x.N}<div class="m">${x.a} жауап</div></td><td>${Math.round((d.now-x.s)/60000)} мин</td><td>${x.v?'⚠️ '+x.v:'0'}</td></tr>`).join('')+'</table></div>':'<p class="mut" style="margin:0">Қазір ешкім тест тапсырып отырған жоқ.</p>')}
+function drawKick(){const box=$('twKick');if(!box)return;const K=(TW.live&&TW.live.kicks)||[];const wait=K.filter(k=>!k.g).length;$('twKn').textContent=wait||'';
+ if(!K.length){box.innerHTML='<p class="mut" style="margin:0">Соңғы 3 күнде тесттен шығарылған оқушы жоқ ✓</p>';return}
+ box.innerHTML=K.map(k=>{const st=k.g==='no'?'❌ Рұқсат берілмеді':k.g?(k.used?'✅ Оқушы '+(k.g==='cont'?'жалғастырды':'қайта бастады'):'⏳ Рұқсат берілді ('+(k.g==='cont'?'жалғастыру':'қайта тапсыру')+') — оқушы әлі ашпады'):'';
+  return`<div class="kk${k.used?' done':''}"><div class="kt"><b>${e_(k.n||k.l)}</b> <span class="sm mut">${e_(k.c)} · ${e_(k.l)}</span><div class="sm">${e_(k.t)}</div><div class="sm mut">${fmtD(k.ts)} · ${WHY[k.why]||'ереже бұзды'} · ${k.i}/${k.N} сұрақта, ${k.a} жауап берген</div>${st?'<div class="sm" style="margin-top:4px"><b>'+st+'</b></div>':''}</div>
+  <button class="btn p sm" data-kg="cont" data-kid="${e_(k.id)}">▶ Жалғастыру</button><button class="btn sm" data-kg="redo" data-kid="${e_(k.id)}">🔁 Қайта тапсыру</button><button class="btn sm" data-kg="no" data-kid="${e_(k.id)}">✕ Рұқсат жоқ</button><button class="btn sm" data-kg="del" data-kid="${e_(k.id)}" title="Тізімнен өшіру">🗑</button></div>`}).join('')}
+async function grant(id,a,btn){btn.disabled=true;const o=btn.textContent;btn.textContent='…';
+ try{const d=await jp('grant='+encodeURIComponent(id)+'&a='+a+'&k='+tok(),15000);if(d&&d.err==='auth'){ls.del('nu-tw');navUp();location.hash='home';return}}catch(e){btn.textContent='Қате, қайта басыңыз';btn.disabled=false;return}
+ btn.textContent=o;loadLive()}
+function setTab(t){TW.tab=t;document.querySelectorAll('#twTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tw===t));document.querySelectorAll('.twp').forEach(p=>p.classList.toggle('hidden',p.id!=='twP-'+t));if(t==='live'||t==='kick')loadLive()}
+function initTW(){if(!$('v-tw')||$('v-tw').dataset.ok)return;$('v-tw').dataset.ok=1;
+ $('twTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tw)};
+ $('twRef').onclick=()=>{loadRes(true);loadLive()};
+ $('twOut').onclick=()=>{ls.del('nu-tw');TW.data=null;navUp();location.hash='home'};
+ ['twG','twD','twT'].forEach(id=>$(id).onchange=()=>{resLim=150;drawRes()});$('twQ').oninput=()=>{resLim=150;drawRes()};
+ ['twG2','twD2'].forEach(id=>$(id).onchange=drawSt);$('twAQ').oninput=drawAcc;$('twAB').onclick=accShow;
+ $('v-tw').addEventListener('click',e=>{const a=e.target.closest('[data-twq]');if(a){$('twQ').value=a.dataset.twq;$('twD').value='0';$('twG').value='';$('twT').value='';setTab('res');drawRes();return}
+  const k=e.target.closest('[data-kg]');if(k){grant(k.dataset.kid,k.dataset.kg,k);return}
+  if(e.target.id==='twMore'){resLim+=300;drawRes()}});
+ grpOpts('twAG')}
+function enterTW(){if(location.hash!=='#tw'||!tok())return;initTW();loadRes(false);loadLive()}
+window.addEventListener('hashchange',()=>setTimeout(enterTW,50));setTimeout(enterTW,300);
+setInterval(()=>{if(location.hash==='#tw'&&tok()&&!document.hidden)loadLive()},15000);
+
+/* ---- оқушы: тесттен шығарылса — мұғалім рұқсатын күту ---- */
+window.nuKick=function(t){try{if(!t||!t.w||t.w.t)return;const now=Date.now(),id=t.w.l+'-'+t.startT.toString(36);
+ const lb=t.topic||(t.mode==='ubt'?'ҰБТ сынағы':'Тест');
+ ls.set('nu-kick',{id,at:now,left:Math.max(60000,t.end-now),dur:t.end-t.startT,lb,snap:t});
+ const ans=t.ans.filter(a=>Array.isArray(a)?a.some(x=>x!=null&&x!==''):a!=null).length;
+ fetch(SHEET_URL+'?kick='+encodeURIComponent(JSON.stringify({id,l:t.w.l,n:t.w.n,c:t.w.c,t:lb,why:t.why||'',i:t.i+1,N:t.qs.length,a:ans})),{mode:'no-cors'}).catch(()=>{});
+ kbar()}catch(e){}};
+function kbar(){let b=$('kickBar');const k=ls.get('nu-kick',null);
+ if(!k||TS||Date.now()-k.at>3*864e5){if(b)b.remove();if(k&&!TS&&Date.now()-k.at>3*864e5)ls.del('nu-kick');return}
+ if(!b){b=document.createElement('div');b.id='kickBar';b.className='kickbar';document.body.insertBefore(b,document.body.firstChild)}
+ const no=k.no;b.innerHTML=`<div class="kt">${no?'❌ Мұғалім бұл тестті жалғастыруға рұқсат бермеді.':'⛔ <b>«'+e_(k.lb)+'»</b> тесті тоқтатылды. Мұғалім рұқсат берсе, осы жерден жалғастырасыз. <span class="sm mut">Күтілуде…</span>'}</div>${no?'<button class="btn sm" id="kbX">Жабу</button>':'<button class="btn sm p" id="kbC">Рұқсатты тексеру</button>'}`;
+ if(no)$('kbX').onclick=()=>{ls.del('nu-kick');kbar()};else $('kbC').onclick=()=>kpoll(true)}
+let kbusy=false;
+async function kpoll(btn){const k=ls.get('nu-kick',null);if(!k||TS||k.no||kbusy)return;kbusy=true;
+ try{const d=await jp('gq='+encodeURIComponent(k.id),12000);
+  if(d&&d.a==='no'){k.no=1;ls.set('nu-kick',k);kbar()}
+  else if(d&&(d.a==='cont'||d.a==='redo'))resume(k,d.a);
+  else if(btn){const s=document.querySelector('#kickBar .sm');if(s)s.textContent='Мұғалім әлі рұқсат берген жоқ.'}}
+ catch(e){if(btn){const s=document.querySelector('#kickBar .sm');if(s)s.textContent='Байланыс жоқ.'}}finally{kbusy=false}}
+function resume(k,a){const t=k.snap,now=Date.now();ls.del('nu-kick');
+ t.v=0;t.why='';
+ if(a==='cont'){t.end=now+k.left;t.startT=now-(k.dur-k.left);t.cont=1}
+ else{t.ans=t.qs.map(q=>q.k==='c'?q.L.map(()=>null):[]);t.i=0;t.startT=now;t.end=now+k.dur;t.redo=1}
+ const b=$('kickBar');if(b)b.remove();
+ window.nuResume(t);
+ setTimeout(()=>ask(a==='cont'?'Мұғалім рұқсат берді ✓ Тестті тоқтаған жеріңізден жалғастырыңыз. Енді беттен шықпаңыз!':'Мұғалім қайта тапсыруға рұқсат берді ✓ Тест басынан басталды. Енді беттен шықпаңыз!',null,1),300)}
+setTimeout(kbar,500);setInterval(()=>{kbar();if(ls.get('nu-kick',null)&&!document.hidden)kpoll(false)},10000);
+})();
+
 }
 </script>
 </body>
