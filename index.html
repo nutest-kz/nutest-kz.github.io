@@ -272,7 +272,7 @@ header.open #mainNav{display:flex}#mainNav a{font-size:18px;padding:12px 16px}he
 .wacard:hover{filter:brightness(1.05)}.waic{flex:none;width:52px;height:52px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
 .wat{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.wat b{font-size:17px}.wat span{font-size:14px;opacity:.92}.wat .wan{font-weight:700;opacity:1;letter-spacing:.3px}.waar{font-size:22px;font-weight:700}
 .twh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.twtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}.twtabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}.twtabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.twtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}.twtabs button{-webkit-appearance:none;appearance:none;flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}.twtabs button.on{background:#2f4fd8;color:#fff;border-color:#2f4fd8}
 #twKn:not(:empty){background:#e05656;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px}
 .twf{display:flex;gap:8px;flex-wrap:wrap}.twf select,.twf input{flex:1;min-width:140px}
 .twstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.twstat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.twstat b{display:block;font-size:24px;color:var(--blue)}.twstat span{font-size:13px;color:var(--mut)}
@@ -280,6 +280,8 @@ header.open #mainNav{display:flex}#mainNav a{font-size:18px;padding:12px 16px}he
 .pc{display:inline-block;min-width:46px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:700}.pc.g{background:var(--grnS);color:var(--grn)}.pc.y{background:var(--tipBg);color:#c58a00}.pc.r{background:var(--redS);color:var(--red)}
 .kk{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--ink)}.kk .kt{flex:1;min-width:200px}.kk.done{opacity:.6}
 .kickbar{position:sticky;top:0;z-index:50;background:var(--tipBg);color:var(--ink);border-bottom:2px solid var(--tipBd);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}.kickbar .kt{flex:1;min-width:200px}
+
+@media(prefers-color-scheme:dark){.burger{background:rgba(120,120,128,.42);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px #0006}.burger span{background:#fff}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
