@@ -6685,7 +6685,7 @@ function who(){if(sess)return sess;if(isT)return{l:'teacher',n:'Мұғалім (
 function renderFixBan(){const el=$('fixBan');if(!el)return;const w=who();let n=0;try{n=w&&window.errList?window.errList().length:0}catch(e){}el.innerHTML=n?`<div class="card fixc" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><div style="flex:1;min-width:200px"><b>❌ Түзетілмеген қателерің: ${n}</b><div class="sm">Қателермен жұмыс жаса — әр дұрыс жауап рейтингке ұпай қосады.</div></div><a class="btn p" href="#cab">Қателерді түзету →</a></div>`:''}
 function renderMe(){try{renderFixBan()}catch(e){}const w=who();$('loginCard').classList.toggle('hidden',!!w);$('meCard').classList.toggle('hidden',!w);$('afterLogin').classList.toggle('hidden',!w);
  $('phoneNote').classList.add('hidden');
- if(w){$('meName').textContent=w.n;$('meCls').textContent=(w.c&&w.c!=='—'?w.c+' сынып · ':'')+'логин: '+w.l;$('logout').classList.toggle('hidden',!!w.t)}}
+ if(w){$('meName').textContent=w.n;$('meCls').textContent=(w.c&&w.c!=='—'?w.c+' сынып · ':'')+'логин: '+w.l;$('logout').classList.toggle('hidden',!!w.t&&!w.tw)}}
 ['lgN','lgL','lgP'].forEach(id=>$(id).addEventListener('focus',()=>setTimeout(()=>{try{$('lgB').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},350)));
 $('loginF').onsubmit=async e=>{e.preventDefault();const l=normL($('lgL').value),p=lat($('lgP').value),m=$('lgMsg');m.textContent='';
  if(l==='mugalim'||l==='мұғалім'||l==='mұғалім'){if(window.nuTeacherLogin)window.nuTeacherLogin($('lgP').value,m);return}
@@ -6695,7 +6695,7 @@ $('loginF').onsubmit=async e=>{e.preventDefault();const l=normL($('lgL').value),
  let n=$('lgN').value.trim()||l,c=gpref(l);
  if(db){try{const d=await db.doc('students/'+l).get();if(!d.exists){m.textContent='Бұл логин тіркелмеген. Мұғаліміңізге хабарласыңыз.';return}const v=d.data();if(v.blocked){m.textContent='Сізге кіру жабылған. Мұғаліміңізге хабарласыңыз.';return}n=String(v.name||n);c=MOVED[l]||gname(v.cls||c)}catch(err){}}
  sess={l,n,c,kv:KV};ls.set('nu-sess',sess);$('lgP').value='';renderMe();renderHist()};
-$('logout').onclick=()=>ask('Шығасыз ба?',()=>{sess=null;ls.del('nu-sess');renderMe()});
+$('logout').onclick=()=>ask('Шығасыз ба?',()=>{if(sess&&sess.tw){ls.del('nu-tw');const a=$('navTW');if(a)a.classList.add('hidden')}sess=null;ls.del('nu-sess');renderMe()});
 
 /* ---------- home ---------- */
 const SEL={};
@@ -6710,7 +6710,8 @@ $('goUbt').onclick=()=>start('ubt');
 async function autoSend(code){try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),15000);await fetch(SHEET_URL+'?d='+encodeURIComponent(code),{mode:'no-cors',cache:'no-store',signal:c.signal});clearTimeout(tm);markSent(code);return true}catch(e){return false}}
 function retryUnsent(){if(!SHEET_URL)return;ls.get('nu-unsent',[]).forEach(x=>autoSend(x.code).then(ok=>{if(ok)renderUnsent()}))}
 function markSent(code){ls.set('nu-unsent',ls.get('nu-unsent',[]).filter(x=>x.code!==code))}
-function renderUnsent(){const el=$('unsent');if(!el)return;const w=who();const u=ls.get('nu-unsent',[]).filter(x=>!w||x.l===w.l);el.innerHTML=u.length&&SHEET_URL?`<div class="card" style="border:2px solid var(--bad,#e5484d);margin-bottom:12px"><b>⚠️ Мұғалімге жіберілмеген нәтиже бар (${u.length})</b><p class="mut sm" style="margin:6px 0 10px">Әр нәтиженің «Жіберу» батырмасын басыңыз.</p>${u.map(x=>`<div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><span>${x.lb} · ${x.s}/${x.x}<br><span class="sm mut">${fmtD(x.d)}</span></span><a class="btn p" data-send="${esc(x.code)}" href="${SHEET_URL}?d=${encodeURIComponent(x.code)}" target="_blank" rel="noopener">Жіберу</a></div>`).join('')}</div>`:''}
+function renderUnsent(){const el=$('unsent');if(!el)return;const w=who();const u=ls.get('nu-unsent',[]).filter(x=>!w||x.l===w.l);el.innerHTML=u.length&&SHEET_URL&&/github\.io$/.test(location.hostname)?`<div class="note" style="margin-bottom:12px">⏳ ${u.length} нәтиже мұғалімге жіберілуде… Интернет қосулы болса, өзі жіберіледі.</div>`:''}
+setInterval(()=>{if(!TS&&navigator.onLine!==false)retryUnsent()},30000);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-send]');if(!a)return;const c=a.dataset.send;markSent(c);if(lastRes&&lastRes.code===c){lastRes.sent=true;setTimeout(renderResult,300)}setTimeout(renderUnsent,300)});
 function renderHist(){renderUnsent();try{renderFixBan()}catch(e){}const w=who();const h=ls.get('nu-hist',[]).filter(a=>!w||a.l===w.l);$('hist').innerHTML=h.length?h.slice(0,8).map(a=>`<div><span>${label(a)}<br><span class="sm mut">${fmtD(a.d)}</span></span><b>${a.s} / ${a.x}</b></div>`).join(''):'<p class="mut" style="margin:0">Әзірге тест тапсырылған жоқ.</p>'}
 const label=a=>a.m==='th'?esc(a.vn||'Теория'):a.m==='full'?'Толық ҰБТ · '+esc(a.vn||''):a.m==='ubt'?'ҰБТ сынағы':esc(a.sb&&SUBN[a.sb]?SUBN[a.sb]:(T[a.t]||a.t))+(a.lv?' · '+LV[a.lv]:'');
@@ -6839,9 +6840,9 @@ async function saveDb(w,att){if(!db||!uid)return false;
 function bars(b){return [...Object.keys(T),...Object.keys(b).filter(k=>!T[k])].filter(k=>b[k]&&b[k][1]).map(k=>{const p=Math.round(b[k][0]/b[k][1]*100);return`<div class="mrow"><span>${esc(T[k]||k)}</span><span>${b[k][0]}/${b[k][1]}</span><div class="meter"><i class="${p<50?'lo':p>=80?'hi':''}" style="width:${p}%"></i></div></div>`}).join('')}
 function renderResult(){const r=lastRes,a=r.att,p=Math.round(a.s/a.x*100),L='ABCDEFGH';
  if(r.sending){$('v-result').innerHTML=`<div class="card" style="text-align:center;padding:36px 18px"><div style="font-size:40px">⏳</div><h2 style="margin:8px 0">Нәтиже мұғалімге жіберілуде…</h2><p class="mut">Бір сәт күтіңіз.</p></div>`;return}
- if(SHEET_URL&&!r.w.t&&r.saved!==true&&!r.sent){$('v-result').innerHTML=`<div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:44px">📨</div><h2 style="margin:8px 0">Тест аяқталды!</h2><p class="mut" style="max-width:420px;margin:0 auto 18px">${esc(r.w.n)}, нәтижеңізді көру үшін алдымен оны мұғаліміңізге жіберіңіз. Батырманы басқанда жаңа бет ашылады — «Жіберілді» деген жазуды көрген соң осы бетке қайта оралыңыз.</p><a class="btn p" style="font-size:18px;padding:14px 26px" data-send="${esc(r.code)}" href="${SHEET_URL}?d=${encodeURIComponent(r.code)}" target="_blank" rel="noopener">Мұғалімге жіберу және нәтижені көру</a></div>`;return}
+ if(false){$('v-result').innerHTML=`<div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:44px">📨</div><h2 style="margin:8px 0">Тест аяқталды!</h2><p class="mut" style="max-width:420px;margin:0 auto 18px">${esc(r.w.n)}, нәтижеңізді көру үшін алдымен оны мұғаліміңізге жіберіңіз. Батырманы басқанда жаңа бет ашылады — «Жіберілді» деген жазуды көрген соң осы бетке қайта оралыңыз.</p><a class="btn p" style="font-size:18px;padding:14px 26px" data-send="${esc(r.code)}" href="${SHEET_URL}?d=${encodeURIComponent(r.code)}" target="_blank" rel="noopener">Мұғалімге жіберу және нәтижені көру</a></div>`;return}
  const msg=r.w.t?'<div class="note">Бұл мұғалімнің сынақ тапсыруы, нәтиже сақталмайды.</div>':r.sent?'<div class="note g">Нәтиже мұғаліміңізге жіберілді ✓</div>':r.saved===true?'<div class="note g">Нәтиже мұғаліміңізге автоматты түрде жіберілді.</div>':r.saved===null&&db&&uid?'<div class="note">Нәтиже сақталуда…</div>':
- `<div class="note">${SHEET_URL?'Нәтижені мұғаліміңізге жіберу үшін «Мұғалімге жіберу» батырмасын басыңыз.':'Нәтижені мұғаліміңізге жіберіңіз: «WhatsApp-қа жіберу» батырмасын басып, мұғаліміңізді таңдаңыз.'}</div><div class="code" id="codeTxt" style="margin-top:8px">${esc(shareText())}</div><div class="row" style="margin-top:8px">${SHEET_URL?`<a class="btn p" href="${SHEET_URL}?d=${encodeURIComponent(r.code)}" target="_blank" rel="noopener">Мұғалімге жіберу</a>`:''}<a class="btn ${SHEET_URL?'':'p'}" id="waB" href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener">WhatsApp-қа жіберу</a><button class="btn" id="copyB">Көшіру</button></div>`;
+ `<div class="note">📨 Нәтиже мұғаліміңізге <b>автоматты түрде</b> жіберіледі — ештеңе басудың қажеті жоқ. Интернет әлсіз болса, байланыс қалпына келгенде өзі жіберіледі.</div><div class="hidden"><div class="code" id="codeTxt">${esc(shareText())}</div><a id="waB" href="#"></a><button id="copyB"></button></div>`;
  const showRev=review||isT;
  $('v-result').innerHTML=`<div class="card"><p class="mut" style="margin:0">${esc(r.w.n)} · ${esc(r.w.c)} · ${label(a)}</p>
  <div class="row" style="align-items:flex-end;gap:16px"><div class="score">${a.s}<span style="font-size:.4em;color:var(--mut)"> / ${a.x}</span></div><div style="padding-bottom:10px"><b style="font-size:22px">${p}%</b><br><span class="mut sm">${Math.floor(a.sec/60)} мин ${a.sec%60} с${a.v?' · шығу: '+a.v:''}</span></div></div>
@@ -7372,6 +7373,10 @@ window.addEventListener('hashchange',()=>{if((location.hash||'#home')==='#home')
 renderPaid();
 }
 
+
+/* ---- claude.ai нұсқасы: оқушыларды бір сайтқа бағыттау ---- */
+if(!/github\.io$|^localhost$|^127\./.test(location.hostname))ready.then(()=>{if(isT)return;const v=$('v-home');if(!v||$('siteBan'))return;const d=document.createElement('div');d.id='siteBan';d.className='card';d.style.cssText='margin:0 0 14px;border:2px solid var(--blue);display:flex;gap:12px;align-items:center;flex-wrap:wrap';
+ d.innerHTML='<div style="flex:1;min-width:220px"><b>NU-TEST енді өз сайтында 🎉</b><div class="sm mut" style="margin-top:4px">Тестті осы сайттан тапсырыңыз — нәтижеңіз мұғалімге өзі жетеді.</div></div><a class="btn p" href="https://nutest-kz.github.io/#home" target="_blank" rel="noopener">nutest-kz.github.io ашу</a>';v.insertBefore(d,v.firstChild)});
 /* ---- жаңа оқушы тіркелуі: WhatsApp өтінімі ---- */
 (function(){const o=$('regOpen'),f=$('regF');if(!o||!f)return;
  o.onclick=()=>{f.classList.toggle('hidden');if(!f.classList.contains('hidden'))setTimeout(()=>$('rgN').focus(),50)};
@@ -7400,21 +7405,27 @@ const WHY={'2':'2 рет шықты','5':'5 секундтан көп жоқ б�
 /* ---- навигация ---- */
 function navUp(){const a=$('navTW');if(a)a.classList.toggle('hidden',!tok())}
 window.nuTWok=()=>!!tok();
+function teachSess(){if(!tok())return;if(!sess||!sess.tw){sess={l:'mugalim',n:'Нұрболат Үсенұлы',c:'Мұғалім',kv:KV,t:1,tw:1};ls.set('nu-sess',sess)}try{renderMe()}catch(e){}try{renderHist()}catch(e){}try{window.renderCab&&renderCab()}catch(e){}}
+setTimeout(teachSess,0);
 navUp();
 
 /* ---- кіру: логин mugalim ---- */
-window.nuTeacherLogin=async function(p,m){m.textContent='Тексерілуде…';
- try{const h=await sha(p.trim());const d=await jp('who=res&k='+h,25000);
-  if(d&&d.err){m.textContent='Мұғалім құпиясөзі қате.';return}
-  ls.set('nu-tw',h);TW.data=d;TW.at=Date.now();m.textContent='';$('lgP').value='';navUp();location.hash='tw'}
- catch(err){m.textContent='Байланыс жоқ. Интернетті тексеріп, қайта көріңіз.'}};
+async function resQ(h){try{const r=await fetch(SHEET_URL+'?who=res&k='+h+'&_='+Date.now());if(r.ok){const d=await r.json();if(d)return d}}catch(x){}return jp('who=res&k='+h,30000)}
+window.nuTeacherLogin=async function(p,m){if(!/github\.io$|^localhost$|^127\./.test(location.hostname)){m.style.color='var(--red)';m.innerHTML='Мұғалім кабинеті тек сайтта ашылады: <a href="https://nutest-kz.github.io/#home" target="_blank" rel="noopener"><b>nutest-kz.github.io</b></a> — Safari-де осы сілтемені ашып, сол жерден кіріңіз.';return}m.style.color='var(--mut)';m.textContent='Тексерілуде… (5–10 секунд)';$('lgB').disabled=true;
+ try{const raw=String(p||'').replace(/\s+/g,''),vars=[...new Set([raw,raw.toLowerCase()])];let d=null,h='';
+  if(!raw){m.style.color='var(--red)';m.textContent='Құпиясөзді жазыңыз.';return}
+  for(const v of vars){h=await sha(v);d=await resQ(h);if(d&&!d.err)break}
+  if(!d||d.err){m.style.color='var(--red)';m.textContent='Мұғалім құпиясөзі қате. Құпиясөз жолын тазалап, қолмен қайта жазыңыз (телефон өзі толтырған құпиясөз дұрыс болмауы мүмкін).';return}
+  ls.set('nu-tw',h);TW.data=d;TW.at=Date.now();m.textContent='';m.style.color='';$('lgP').value='';teachSess();navUp();location.hash='tw'}
+ catch(err){m.style.color='var(--red)';m.textContent='Байланыс жоқ: '+(err&&err.message||err)+'. Интернетті тексеріп, қайта көріңіз.'}
+ finally{$('lgB').disabled=false}};
 
 /* ---- мұғалім кабинеті ---- */
 const TW={data:null,at:0,live:null,tab:'live',loading:false};
 function grpOpts(sel,extra){const el=$(sel);if(!el)return;const cur=el.value;const gs=[...new Set(GROUPS.map(g=>g[0]).concat(extra||[]))].filter(Boolean);el.innerHTML=(el.id==='twAG'?'':'<option value="">Барлық топ</option>')+gs.map(g=>`<option${g===cur?' selected':''}>${e_(g)}</option>`).join('')}
 async function loadRes(force){if(!tok()||TW.loading)return;if(!force&&TW.data&&Date.now()-TW.at<60000){drawAll();return}
  TW.loading=true;$('twUpd').textContent='Нәтижелер жүктелуде…';
- try{const d=await jp('who=res&k='+tok(),30000);if(d&&d.err){ls.del('nu-tw');navUp();location.hash='home';return}TW.data=d;TW.at=Date.now()}
+ try{const d=await resQ(tok());if(d&&d.err){ls.del('nu-tw');navUp();location.hash='home';return}TW.data=d;TW.at=Date.now()}
  catch(e){$('twUpd').textContent='Байланыс жоқ — қайта көріңіз.'}finally{TW.loading=false}drawAll()}
 async function loadLive(){if(!tok()||location.hash!=='#tw')return;try{TW.live=await jp('who=live',15000)}catch(e){}drawLive();drawKick()}
 function drawAll(){if(!TW.data)return;const rs=TW.data.rows||[];$('twUpd').textContent='Барлық нәтиже: '+rs.length+' · жаңартылды '+fmtD(TW.at);
@@ -7463,7 +7474,7 @@ function setTab(t){TW.tab=t;document.querySelectorAll('#twTabs button').forEach(
 function initTW(){if(!$('v-tw')||$('v-tw').dataset.ok)return;$('v-tw').dataset.ok=1;
  $('twTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tw)};
  $('twRef').onclick=()=>{loadRes(true);loadLive()};
- $('twOut').onclick=()=>{ls.del('nu-tw');TW.data=null;navUp();location.hash='home'};
+ $('twOut').onclick=()=>{ls.del('nu-tw');TW.data=null;if(sess&&sess.tw){sess=null;ls.del('nu-sess');try{renderMe()}catch(e){}}navUp();location.hash='home'};
  ['twG','twD','twT'].forEach(id=>$(id).onchange=()=>{resLim=150;drawRes()});$('twQ').oninput=()=>{resLim=150;drawRes()};
  ['twG2','twD2'].forEach(id=>$(id).onchange=drawSt);$('twAQ').oninput=drawAcc;$('twAB').onclick=accShow;$('twAG').onchange=nextFree;
  $('v-tw').addEventListener('click',e=>{const a=e.target.closest('[data-twq]');if(a){$('twQ').value=a.dataset.twq;$('twD').value='0';$('twG').value='';$('twT').value='';setTab('res');drawRes();return}
@@ -7472,7 +7483,7 @@ function initTW(){if(!$('v-tw')||$('v-tw').dataset.ok)return;$('v-tw').dataset.o
  grpOpts('twAG')}
 function enterTW(){if(location.hash!=='#tw'||!tok())return;initTW();loadRes(false);loadLive()}
 window.addEventListener('hashchange',()=>setTimeout(enterTW,50));setTimeout(enterTW,300);
-setInterval(()=>{if(location.hash==='#tw'&&tok()&&!document.hidden)loadLive()},15000);
+setInterval(()=>{if(location.hash==='#tw'&&tok()&&!document.hidden){loadLive();if((TW.tab==='res'||TW.tab==='st')&&Date.now()-TW.at>60000)loadRes(true)}},15000);
 
 /* ---- оқушы: тесттен шығарылса — мұғалім рұқсатын күту ---- */
 window.nuKick=function(t){try{if(!t||!t.w||t.w.t)return;const now=Date.now(),id=t.w.l+'-'+t.startT.toString(36);
