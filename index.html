@@ -1173,8 +1173,20 @@ function uniqQ(list,n,base){const K=new Set,T={},out=[],add=q=>{const a=dAns(q),
 const qKey=q=>{const s=(q.q||'')+'|'+(q.o||[]).join('|');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
 const okSet=()=>{const w=who();return new Set(w?ls.get('nu-ok:'+w.l,[]):[])};
 const okAdd=(w,keys)=>{if(!w||!keys.length)return;const k='nu-ok:'+w.l,a=ls.get(k,[]),S=new Set(a);keys.forEach(x=>{if(!S.has(x)){S.add(x);a.push(x)}});ls.set(k,a.slice(-6000))};
-const fresh=(list,need,OK)=>{const f=list.filter(q=>!OK.has(qKey(q)));return f.length>=need?f:f.concat(shuf(list.filter(q=>OK.has(qKey(q)))).slice(0,need-f.length))};
-function pickCtx(OK){const g={};bank().forEach((q,i)=>{if(q.ctx)(g[q.ctx]=g[q.ctx]||[]).push(q)});let L=Object.values(g).filter(a=>a.length===5);if(OK){const F=L.filter(a=>!a.every(q=>OK.has(qKey(q))));if(F.length)L=F}if(!L.length)L=Object.values(g).filter(a=>a.length>=3);return L.length?L[Math.floor(Math.random()*L.length)]:[]}
+/* ---- оқушыға бұрын түскен сұрақтар: жаңалары біткенше қайта шықпайды ---- */
+const sKey=q=>{if(!q.pd&&q.q)return qKey(q);const m=[].concat(q.img||[]).join('|');return'i'+qKey({q:m.length+m.slice(-300),o:[]})};
+const nKey=q=>{const d=q.pd?'':dNum(q.q);return d.includes(';')&&q.k!=='c'?'n'+qKey({q:d+'|'+dNum(dAns(q)),o:[]}):''};
+const tKey=q=>q.pd?'':'t'+qKey({q:simN(q.q).slice(-45),o:[]});
+let SMc=null;
+function seenMap(){const w=who();if(!w)return new Map();const k='nu-seen:'+w.l;let a=ls.get(k,null);
+ if(!a){a=ls.get('nu-ok:'+w.l,[]).slice();try{const B={};bank().forEach(q=>{B['k'+hsh(String(q.q)+'|'+(q.o||[]).join('|'))]=q});Object.keys(ls.get('nu-err',{})).forEach(x=>{if(B[x])a.push(qKey(B[x]))})}catch(e){}ls.set(k,a)}
+ if(SMc&&SMc.k===k&&SMc.n===a.length&&SMc.z===a[a.length-1])return SMc.m;const m=new Map();a.forEach((x,i)=>m.set(x,i+1));SMc={k,n:a.length,z:a[a.length-1],m};return m}
+function seenAdd(w,qs){try{if(!w||!qs)return;seenMap();const k='nu-seen:'+w.l,N=new Set();qs.forEach(q=>{[sKey(q),nKey(q),tKey(q)].forEach(x=>x&&N.add(x))});ls.set(k,ls.get(k,[]).filter(x=>!N.has(x)).concat([...N]).slice(-15000));SMc=null}catch(e){}}
+/* 0 — мүлде жаңа, 1 — үлгісі таныс, сандары жаңа, 2+ — бұрын түскен (ескісі алда) */
+const seenRk=(q,M)=>{const i=Math.max(M.get(sKey(q))||0,M.get(nKey(q))||0);return i?2+i:M.has(tKey(q))?1:0};
+const fresh=(list,need)=>{const M=seenMap(),f=[],o=[];list.forEach(q=>{const k=seenRk(q,M);k<2?f.push(q):o.push([k,q])});return f.length>=need?f:f.concat(o.sort((a,b)=>a[0]-b[0]).slice(0,need-f.length).map(z=>z[1]))};
+function pickCtx(){const g={};bank().forEach(q=>{if(q.ctx)(g[q.ctx]=g[q.ctx]||[]).push(q)});let L=Object.values(g).filter(a=>a.length===5);if(!L.length)L=Object.values(g).filter(a=>a.length>=3);if(!L.length)return[];const M=seenMap();
+ return shuf(L).map(a=>[Math.max(...a.map(q=>M.get(sKey(q))||0)),a]).sort((x,y)=>x[0]-y[0])[0][1]}
 const isPhone=()=>/Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820);
 const fmtD=d=>new Date(d).toLocaleString('kk-KZ',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 
@@ -1231,22 +1243,23 @@ const label=a=>a.m==='th'?esc(a.vn||'Теория'):a.m==='full'?'Толық Ұ�
 
 /* ---------- test engine ---------- */
 /* бір үлгідегі есептер бір тестте қайталанбасын: әр үлгіден алдымен біреуден */
-function shufT(list){const c={};return shuf(list).map(q=>{const k=simN(q.q).slice(-45);c[k]=(c[k]||0)+1;return[c[k],q]}).sort((a,b)=>a[0]-b[0]).map(z=>z[1])}
+function shufT(list){const c={};const M=seenMap();return shuf(list).map(q=>{const k=simN(q.q).slice(-45);c[k]=(c[k]||0)+1;return[seenRk(q,M)*1000+c[k],q]}).sort((a,b)=>a[0]-b[0]).map(z=>z[1])}
 function pickBalanced(list,n){const by={};shufT(list).forEach(q=>(by[q.t]=by[q.t]||[]).push(q));const keys=shuf(Object.keys(by)),out=[];
  while(out.length<n&&keys.some(k=>by[k].length))for(const k of keys){if(out.length>=n)break;if(by[k].length)out.push(by[k].shift())}return out}
 /* Аралас: 40% қиын, 30% орта, 30% жеңіл; жетпесе қиынырақ деңгейден толтырылады */
 function pickLv(list,n){list=uniqQ(shuf(list));n=Math.min(n,list.length);const by={1:[],2:[],3:[]};shufT(list).forEach(q=>(by[q.lv]||by[2]).push(q));const h=Math.round(n*0.4),md=Math.round(n*0.3),want={3:h,2:md,1:n-h-md},out=[];
- [3,2,1].forEach(l=>out.push(...by[l].splice(0,want[l])));for(const l of [3,2,1])while(out.length<n&&by[l].length)out.push(by[l].shift());return shuf(out)}
+ const M=seenMap(),nw=q=>seenRk(q,M)<2;[3,2,1].forEach(l=>{let c=want[l];while(c>0&&by[l].length&&nw(by[l][0])){out.push(by[l].shift());c--}});for(const l of [2,3,1])while(out.length<n&&by[l].length&&nw(by[l][0]))out.push(by[l].shift());
+ if(out.length<n)out.push(...shufT([].concat(by[1],by[2],by[3])).slice(0,n-out.length));return shuf(out)}
 function start(mode,topic,lv){const w=who();if(!w)return;
  
  const b=uniqQ(shuf(bank().filter(q=>!q.ctx&&!q.hd&&(mode==='ubt'||q.t===topic)&&(mode==='ubt'||!SEL[topic]||sbM(q,SEL[topic]))))).concat(bank().filter(q=>q.ctx));let qs;
- if(mode==='ubt'){const OK=w.t?new Set():okSet(),cx=pickCtx(OK),nb=b.filter(q=>!q.ctx&&q.sb!=='rot');const cs=pickBalanced(fresh(nb.filter(q=>q.k==='c'),3,OK),3);qs=pickBalanced(fresh(nb.filter(q=>q.k==='s'),40-cx.length-10,OK),40-cx.length-10).concat(cx,cs,(()=>{const n=10-cs.length,nc=Math.min(5,n),mm=nb.filter(q=>q.k==='m'),A=pickBalanced(fresh(mm.filter(isCalcM),nc,OK),nc);return pickBalanced(fresh(mm.filter(q=>!isCalcM(q)),n-A.length,OK),n-A.length).concat(A)})())}
- else{const p=b.filter(q=>!q.ctx&&q.t===topic&&(!SEL[topic]||sbM(q,SEL[topic]))&&(!lv||q.lv===lv));const n=+$('nCnt').value||10;const pk0=(a,c)=>lv?shuf(a).slice(0,c):pickLv(a,c);const pk=(a,c)=>{const F=COMBO[SEL[topic]];if(!F)return pk0(a,c);const parts=F.map(f=>a.filter(f));let r=[];parts.forEach((P,i)=>{const want=Math.round(c*(i+1)/parts.length)-Math.round(c*i/parts.length);r=r.concat(pk0(P.filter(q=>!r.includes(q)),Math.min(want,P.length)))});return shuf(r.length<c?r.concat(pk0(a.filter(q=>!r.includes(q)),c-r.length)):r)};const m=pk(p.filter(q=>q.k!=='s'),Math.round(n*0.25));qs=pk(p.filter(q=>q.k==='s'),n-m.length).concat(m)}
+ if(mode==='ubt'){const OK=0,cx=pickCtx(),nb=b.filter(q=>!q.ctx&&q.sb!=='rot');const cs=pickBalanced(fresh(nb.filter(q=>q.k==='c'),3,OK),3);qs=pickBalanced(fresh(nb.filter(q=>q.k==='s'),40-cx.length-10,OK),40-cx.length-10).concat(cx,cs,(()=>{const n=10-cs.length,nc=Math.min(5,n),mm=nb.filter(q=>q.k==='m'),A=pickBalanced(fresh(mm.filter(isCalcM),nc,OK),nc);return pickBalanced(fresh(mm.filter(q=>!isCalcM(q)),n-A.length,OK),n-A.length).concat(A)})())}
+ else{const p=b.filter(q=>!q.ctx&&q.t===topic&&(!SEL[topic]||sbM(q,SEL[topic]))&&(!lv||q.lv===lv));const n=+$('nCnt').value||10;const pk0=(a,c)=>lv?shuf(shufT(a).slice(0,c)):pickLv(a,c);const pk=(a,c)=>{const F=COMBO[SEL[topic]];if(!F)return pk0(a,c);const parts=F.map(f=>a.filter(f));let r=[];parts.forEach((P,i)=>{const want=Math.round(c*(i+1)/parts.length)-Math.round(c*i/parts.length);r=r.concat(pk0(P.filter(q=>!r.includes(q)),Math.min(want,P.length)))});return shuf(r.length<c?r.concat(pk0(a.filter(q=>!r.includes(q)),c-r.length)):r)};const M=seenMap(),nw=q=>seenRk(q,M)<2,ns=p.filter(q=>q.k!=='s'),sg=p.filter(q=>q.k==='s'),sn=sg.filter(nw).length,wm=Math.round(n*0.25);const mN=ns.filter(nw),m=pk(mN.length>=wm||sn>=n-mN.length?mN:ns,wm);qs=pk(sg,n-m.length).concat(m);if(qs.length<n)qs=qs.concat(pk0(ns.filter(q=>!m.includes(q)),n-qs.length))}
  if(!qs.length)return;
  qs=qs.map(q=>({...q,ord:shuf(q.o.map((_,i)=>i))}));
  const mins=mode==='ubt'?minutes:qs.length*2;
  TS={mode,topic:topic||'',sb:mode==='topic'?(SEL[topic]||''):'',lv:lv||0,qs,ans:qs.map(q=>q.k==='c'?q.L.map(()=>null):[]),i:0,startT:Date.now(),end:Date.now()+mins*60000,w,v:0};
- clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
+ seenAdd(TS.w,TS.qs);clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
  ask(`Тест басталды. Басқа қосымшаға шықпаңыз: әр шығу мұғалімге тіркеледі, 2 рет шықсаңыз тест аяқталады.`,null,1)}
 function upTimer(){if(!TS)return;const left=Math.max(0,Math.round((TS.end-Date.now())/1000));const el=$('timer');
  el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');el.classList.toggle('low',left<300);
@@ -1542,7 +1555,7 @@ function startCustom(o){const w=who();if(!w){ask('Алдымен «Басты» 
  qs=qs.map(q=>({...q,ord:shuf(q.o.map((_,i)=>i))}));
  const mins=Math.max(4,qs.length*2);
  TS={mode:o.mode,topic:o.t||'',sb:o.sb||'',lv:0,qs,ans:qs.map(q=>q.k==='c'?q.L.map(()=>null):[]),i:0,startT:Date.now(),end:o.end||Date.now()+mins*60000,w,v:0,hw:o.hw||'',lbl:o.lbl||'',ex:o.ex||'',vn:o.vn||''};
- clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
+ seenAdd(TS.w,TS.qs);clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
  ask('Тест басталды. Басқа қосымшаға шықпаңыз: әр шығу мұғалімге тіркеледі, 2 рет шықсаңыз тест аяқталады.',null,1)}
 window.nuStartCustom=startCustom;
 /* ---------- ҰБТ физика: 12 тұрақты нұсқа ---------- */
@@ -1905,8 +1918,9 @@ const shufA=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(
 async function pickPool(k){let tp=null;if(k.indexOf(':')>0){tp=k.split(':')[1];k=k.split(':')[0]}const p=PAID2.pool[k],fs=tp&&p.tpf?p.tpf[tp]:p.load?shufA(p.files.slice()).slice(0,p.load):p.files,Ds=await Promise.all(fs.map(loadChunk));const G=[];
  Ds.forEach((D,di)=>{const m=new Map();D.qs.forEach((q,qi)=>{const g=q.c||('s'+di+'_'+qi);if(!m.has(g))m.set(g,[]);const cx=q.x!=null?(D.cx||[])[q.x]:null;
   m.get(g).push(q.im!=null?{pd:1,tp:q.tp,k:q.k||'s',n:q.n,a:q.a,no:q.no,img:(cx?cx.f.map(i=>D.img[i]):[]).concat(Array.isArray(q.im)?q.im.map(i=>D.img[i]):[D.img[q.im]]),q:cx&&cx.t?cx.t:''}:{k:q.k||'s',L:q.L,tp:q.tp,ex:q.ex||'',n:q.o.length,a:q.a,no:q.no,o:q.o,q:(cx&&cx.t?cx.t+'\n\n':'')+q.t,img:(cx?cx.f:[]).concat(q.f).map(i=>D.img[i])})});G.push(...m.values())});
- G.forEach(g=>g.sort((x,y)=>x.no-y.no));{const U=new Set(uniqQ(shufA(G.filter(g=>g.length===1).map(g=>g[0]))));for(let i=G.length-1;i>=0;i--)if(G[i].length===1&&!U.has(G[i][0]))G.splice(i,1)}  if(tp){const T=shufA(G.filter(g=>g[0].tp===tp)),out=[];let c=0;for(const g of T){if(c>=p.n)break;out.push(g);c+=g.length}const rk=g=>g.length>1?1:({s:0,c:2,m:3}[g[0].k]||0);return out.sort((a,b)=>rk(a)-rk(b)).flat()}
- const S=shufA(G.filter(g=>g.length===1)),B=shufA(G.filter(g=>g.length>1)),N=p.n;
+ G.forEach(g=>g.sort((x,y)=>x.no-y.no));{const U=new Set(uniqQ(shufA(G.filter(g=>g.length===1).map(g=>g[0]))));for(let i=G.length-1;i>=0;i--)if(G[i].length===1&&!U.has(G[i][0]))G.splice(i,1)}  const M=seenMap(),gr=g=>Math.max(...g.map(q=>M.get(sKey(q))||0)),shG=a=>shufA(a).map(g=>[gr(g),g]).sort((x,y)=>x[0]-y[0]).map(z=>z[1]);
+  if(tp){const T=shG(G.filter(g=>g[0].tp===tp)),out=[];let c=0;for(const g of T){if(c>=p.n)break;out.push(g);c+=g.length}const rk=g=>g.length>1?1:({s:0,c:2,m:3}[g[0].k]||0);return out.sort((a,b)=>rk(a)-rk(b)).flat()}
+ const S=shG(G.filter(g=>g.length===1)),B=shG(G.filter(g=>g.length>1)),N=p.n;
  if(k==='math'){const by=t=>S.filter(g=>g[0].k===t);const ctx=B.slice(0,1).flat(),cc=by('c').slice(0,2).flat(),mm=by('m').slice(0,3).flat();const ss=by('s').slice(0,N-ctx.length-cc.length-mm.length).flat();
   return ss.sort((a,b)=>a.no-b.no).concat(ctx,cc,mm)}
  const room=k==='hist'?N-10:N;let bs=[],bn=0;
@@ -1919,7 +1933,7 @@ async function startPool(k,btn){const w=who();if(!w||!PK2)return;const old=btn.t
  for(const[x,arr]of parts)arr.forEach((q,i)=>{const c=q.k==='c';qs.push({t:PAID2.pool[x.split(':')[0]].name,pd:q.pd?1:0,pp:1,no:i+1,k:q.k||'s',q:q.pd?'':q.q,img:q.img,ex:q.ex||'',o:q.o||(c?['1','2','3','4']:Array(q.n).fill('')),L:q.L||(c?['A','B']:undefined),a:q.a,lv:0,ord:[...Array(c?4:q.n).keys()]})});
  if(bk==='mtp'||bk==='fcx'||bk==='fzj')min=Math.max(10,Math.round(qs.length*2));ask(`${vn}: ${qs.length} сұрақ, ${min} минут. Сұрақтар әр жолы араласып шығады. Бастайсыз ба?`,()=>{
   TS={mode:'th',vid:'pp-'+k,secs:all?1:0,vn:vn+' · аралас',pc:String(PL2).split('|')[1]||'',topic:'Аралас тест: '+vn,sb:'',lv:0,qs,ans:qs.map(q=>q.k==='c'?q.L.map(()=>null):[]),i:0,startT:Date.now(),end:Date.now()+min*60000,w,v:0};
-  clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
+  seenAdd(TS.w,TS.qs);clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
   ask('Тест басталды. Басқа қосымшаға шықпаңыз: әр шығу мұғалімге тіркеледі, 2 рет шықсаңыз тест аяқталады.',null,1)})}
 async function loadPaid(key,file,btn){if(PV[key])return PV[key];const old=btn.textContent;btn.disabled=true;btn.textContent='Жүктелуде…';
  try{const F=Array.isArray(file)?file:[file];let D=null;for(const f of F){const r=await fetch(f);if(!r.ok)throw 0;const[iv,ct]=await r.json();const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(iv)},PK,b64(ct));const d=JSON.parse(new TextDecoder().decode(pt));if(!D)D=d;else{D.qs=D.qs.concat(d.qs||[]);D.img=D.img.concat(d.img||[])}}PV[key]=D}
@@ -1932,7 +1946,7 @@ async function startTheory(which,btn){const w=who();if(!w||!PK||!PAID.th)return;
  ask(`Теориялық тест · ${vn}: ${src.length} сұрақ, ${min} минут. Бастайсыз ба?`,()=>{
   const qs=src.map(q=>({t:N[q.s],pd:1,no:q.no,k:q.k,q:'',img:q.im.map(i=>D.img[i]),ex:'',o:Array(q.n).fill(''),a:q.a,lv:0,ord:[...Array(q.n).keys()]}));
   TS={mode:'th',vid:'th-'+which,vn:'Теория · '+vn,pc:String(PL).split('|')[1]||'',topic:'Теориялық тест: '+vn,sb:'',lv:0,qs,ans:qs.map(()=>[]),i:0,startT:Date.now(),end:Date.now()+min*60000,w,v:0};
-  clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test')})}
+  seenAdd(TS.w,TS.qs);clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test')})}
 async function startFull(id,btn,g){const w=who(),P=g===2?PAID2:PAID,KK=g===2?PK2:PK,LL=g===2?PL2:PL;if(!w||!KK)return;const v=(P.v||[]).find(x=>x.id===id);if(!v)return;
  if(!PV[id]){const old=btn.textContent;btn.disabled=true;btn.textContent='Жүктелуде…';
   try{const r=await fetch(v.file);if(!r.ok)throw 0;const[iv,ct]=await r.json();const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(iv)},KK,b64(ct));const dj=JSON.parse(new TextDecoder().decode(pt));if(dj.vs)(P.v||[]).forEach(z=>{if(z.file===v.file)PV[z.id]=dj.vs[z.k]});else PV[id]=dj}
@@ -1942,7 +1956,7 @@ async function startFull(id,btn,g){const w=who(),P=g===2?PAID2:PAID,KK=g===2?PK2
  ask(`${v.name}: 5 пән, 120 сұрақ, 140 балл, 240 минут. Тестті бастайсыз ба?`,()=>{
   const qs=D.qs.map(q=>q.t!=null?(cx=>({t:D.sn[q.s],pd:0,pp:1,no:q.no,k:q.k||'s',q:(cx&&cx.t?cx.t+'\n\n':'')+q.t,img:(cx?cx.f||[]:[]).concat(q.f||[]).map(i=>D.img[i]),ex:q.ex||'',o:q.o,L:q.L,a:q.a,lv:0,ord:[...Array(q.o.length).keys()]}))(q.x!=null?D.cx[q.x]:null):({t:D.sn[q.s],pd:1,no:q.no,k:q.k,q:'',img:q.im.map(i=>D.img[i]),ex:q.ex||'',o:q.k==='c'?['1','2','3','4']:Array(q.n).fill(''),L:q.k==='c'?['A','B']:undefined,a:q.a,lv:0,ord:[...Array(q.k==='c'?4:q.n).keys()]}));
   TS={mode:'full',vid:id,vn:v.name,pc:String(LL).split('|')[1]||'',topic:'Толық ҰБТ: '+v.name,sb:'',lv:0,qs,ans:qs.map(q=>q.k==='c'?q.L.map(()=>null):[]),i:0,startT:Date.now(),end:Date.now()+240*60000,w,v:0};
-  clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
+  seenAdd(TS.w,TS.qs);clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test');
   ask('Тест басталды. Басқа қосымшаға шықпаңыз: әр шығу мұғалімге тіркеледі, 2 рет шықсаңыз тест аяқталады.',null,1)})}
 document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img.pq');if(im){const q=im.parentElement;$('zovB').innerHTML=[...q.querySelectorAll('img.pq')].map(x=>`<img src="${x.src}" alt="" draggable="false">`).join('');$('zov').classList.add('on');$('zov').scrollTo(0,0)}});$('zovX').onclick=()=>$('zov').classList.remove('on');
 $('paidCard').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(b){startFull(b.dataset.pv,b);return}
