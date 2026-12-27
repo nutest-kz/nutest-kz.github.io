@@ -1045,7 +1045,7 @@ const tx=s=>{s=esc(s).replace(/([A-Za-z\u0370-\u03ff])_([\u0400-\u04ffA-Za-z0-9]
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 /* суреттер: '~түрі|параметрлер' → SVG */
-const FXC={};const FX=s=>{if(typeof s!=='string'||s[0]!=='~')return s;if(FXC[s])return FXC[s];
+const FXC={};const FX=s=>{if(typeof s!=='string'||s[0]!=='~')return s;if(FXC[s])return FXC[s];if(s[1]==='@')return FXC[s]='data:image/svg+xml,'+encodeURIComponent(IM[+s.slice(2)]);
  const p=s.slice(1).split('|'),I='#14203f',B='#1d4ed8',R='#dc2626',G='#15803d',O='#ea580c',Y='#64748b',E=[];let W=460,H=300;
  const D={r:[1,0],l:[-1,0],u:[0,-1],d:[0,1]};
  const t=(x,y,a,z=20,c=I,an='middle')=>E.push(`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${an}" font-weight="700">${String(a).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`);
@@ -1090,7 +1090,7 @@ const FXC={};const FX=s=>{if(typeof s!=='string'||s[0]!=='~')return s;if(FXC[s])
  else if(k==='lv'){const a=+p[1],b=+p[2],m=Math.max(a,b,4);H=320;bx();const y=n=>40+(1/(n*n))*245;for(let n=1;n<=m;n++){const yy=n<=2?y(n):y(2)-(n-2)*22+4;l(70,yy,330,yy,n===a||n===b?I:'#94a3b8',n===a||n===b?3.5:2.5);t(56,yy+6,'n = '+n,15,n===a||n===b?I:Y,'end');t(340,yy+6,('−'+(13.6/n/n).toFixed(2)).replace('.',',')+' эВ',15,Y,'start')}const q=n=>n<=2?y(n):y(2)-(n-2)*22+4;ar(200,q(a),200,q(b),a>b?R:G,4.5);c(200,q(a),7,B)}
  else if(k==='hl'){H=300;bx();const T=+p[1],N=+p[2],x=v=>80+v*82,y=v=>250-v*195;ar(80,250,440,250,I,2.5);ar(80,262,80,22,I,2.5);[1,2,3,4].forEach(i=>{l(x(i),244,x(i),256,I,2);t(x(i),277,T*i,18);l(80,y(1/2**i),x(i),y(1/2**i),Y,1.8,'6 5');l(x(i),250,x(i),y(1/2**i),Y,1.8,'6 5')});[1,.5,.25].forEach(v=>t(70,y(v)+6,String(N*v).replace('.',','),17,I,'end'));pl([...Array(81)].map((_,i)=>[x(i/20),y(Math.pow(.5,i/20))]),R,4.5);t(92,32,'N, 10²⁰',18,I,'start');t(445,295,'t, '+p[3],17,I,'end')}
  return FXC[s]='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Arial,sans-serif">${E.join('')}</svg>`)};
-const BUILT=[...S.map((r,i)=>({id:'s'+i,t:r[0],k:'s',q:r[1],o:r[2],a:[r[3]],lv:r[4],sb0:r[5],ex:r[6]||'',img:r[7]||''})),...SX.map((r,i)=>({id:'x'+i,t:r[0],k:'s',q:r[1],o:r[2],a:[r[3]],lv:r[4],sb0:r[5],ex:r[6]||'',img:r[7]||''})),...M.map((r,i)=>({id:'m'+i,t:r[0],k:'m',q:r[1],o:r[2],a:r[3],lv:r[4],sb0:r[5],ex:r[6]||'',img:r[7]||''})),...C.map((r,i)=>({id:'c'+i,t:r[0],k:'c',q:r[1],L:r[2],o:r[3],a:r[4],lv:r[5],sb0:r[6],ex:r[7]||''}))];
+const BUILT=[...S.map((r,i)=>({id:'s'+i,hd:HIDE.has(i)?1:0,t:r[0],k:'s',q:r[1],o:r[2],a:[r[3]],lv:r[4],sb0:r[5],ex:r[6]||'',img:r[7]||''})),...SX.map((r,i)=>({id:'x'+i,t:r[0],k:'s',q:r[1],o:r[2],a:[r[3]],lv:r[4],sb0:r[5],ex:r[6]||'',img:r[7]||''})),...M.map((r,i)=>({id:'m'+i,t:r[0],k:'m',q:r[1],o:r[2],a:r[3],lv:r[4],sb0:r[5],ex:r[6]||'',img:r[7]||''})),...C.map((r,i)=>({id:'c'+i,t:r[0],k:'c',q:r[1],L:r[2],o:r[3],a:r[4],lv:r[5],sb0:r[6],ex:r[7]||''}))];
 const MCALC=/\d\s*(м\/с|м|см|мм|км|кг|г\b|Н|кН|В|кВ|Ом|Дж|кДж|Вт|кВт|К\b|°C|Па|кПа|МПа|с\b|мин|А\b|мА|Гц|Тл|Кл|мкФ|Ф\b|л\b|эВ|нм|дптр|моль)/,isCalcM=q=>MCALC.test(q.q);const done=(q,a)=>q.k==='c'?a.some(v=>v!=null):a.length>0;
 const LV={1:'Жеңіл',2:'Орта',3:'Қиын'};
 const SUB={
@@ -1161,7 +1161,14 @@ const ready=new Promise(r=>readyRes=r);
 if(sess&&sess.kv!==KV){sess=null;ls.del('nu-sess')}
 
 const bank=()=>BUILT.concat(custom);
-const noCtx=()=>bank().filter(q=>!q.ctx);
+const noCtx=()=>bank().filter(q=>!q.ctx&&!q.hd);
+/* бір есеп әр түрлі сөзбен қайталанып, бір тестке түспесін */
+const dNum=t=>(String(t||'').replace(/,/g,'.').replace(/10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'e'+[...m.slice(2)].map(c=>'0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).join('')+' ').replace(/[²³]/g,'').replace(/\([^)]*(g ?[=≈]|π\S* ?[=≈]|c ?= ?3|h ?=|k ?= ?9|M\S* ?=|R ?= ?8)[^)]*\)/g,'').match(/\d+(\.\d+)?/g)||[]).sort().join(';');
+const dAns=q=>q.k==='c'?'':(q.a||[]).map(i=>(q.o||[])[i]).join('|');
+function uniqQ(list,n,base){const K=new Set,T={},out=[],add=q=>{const a=dAns(q),d=dNum(q.q),k=d.includes(';')?d+'|'+dNum(a):'',w=simW(q.q),A=a.toLowerCase().replace(/[^a-zа-яәғқңөұүһі]+/g,'');
+  if(k&&K.has(k))return false;const B=T[A.length>3?A:'#'+a]=T[A.length>3?A:'#'+a]||[];if(B.some(z=>{let c=0;z.w.forEach(x=>{if(w.has(x))c++});const J=c/(w.size+z.w.size-c||1);return J>=.45&&(z.d===d||!d||!z.d)&&(!z.img||![].concat(q.img||[]).join()||[].concat(q.img||[]).join()===z.img)}))return false;
+  if(k)K.add(k);B.push({w,d,img:[].concat(q.img||[]).join()});return true};
+ (base||[]).forEach(add);for(const q of list){if(n&&out.length>=n)break;if(q.pd||add(q))out.push(q)}return out}
 /* ҰБТ: оқушы бұрын дұрыс шешкен сұрақтар қайта шықпайды */
 const qKey=q=>{const s=(q.q||'')+'|'+(q.o||[]).join('|');let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
 const okSet=()=>{const w=who();return new Set(w?ls.get('nu-ok:'+w.l,[]):[])};
@@ -1228,11 +1235,11 @@ function shufT(list){const c={};return shuf(list).map(q=>{const k=simN(q.q).slic
 function pickBalanced(list,n){const by={};shufT(list).forEach(q=>(by[q.t]=by[q.t]||[]).push(q));const keys=shuf(Object.keys(by)),out=[];
  while(out.length<n&&keys.some(k=>by[k].length))for(const k of keys){if(out.length>=n)break;if(by[k].length)out.push(by[k].shift())}return out}
 /* Аралас: 40% қиын, 30% орта, 30% жеңіл; жетпесе қиынырақ деңгейден толтырылады */
-function pickLv(list,n){n=Math.min(n,list.length);const by={1:[],2:[],3:[]};shufT(list).forEach(q=>(by[q.lv]||by[2]).push(q));const h=Math.round(n*0.4),md=Math.round(n*0.3),want={3:h,2:md,1:n-h-md},out=[];
+function pickLv(list,n){list=uniqQ(shuf(list));n=Math.min(n,list.length);const by={1:[],2:[],3:[]};shufT(list).forEach(q=>(by[q.lv]||by[2]).push(q));const h=Math.round(n*0.4),md=Math.round(n*0.3),want={3:h,2:md,1:n-h-md},out=[];
  [3,2,1].forEach(l=>out.push(...by[l].splice(0,want[l])));for(const l of [3,2,1])while(out.length<n&&by[l].length)out.push(by[l].shift());return shuf(out)}
 function start(mode,topic,lv){const w=who();if(!w)return;
  
- const b=bank();let qs;
+ const b=uniqQ(shuf(bank().filter(q=>!q.ctx&&!q.hd&&(mode==='ubt'||q.t===topic)&&(mode==='ubt'||!SEL[topic]||sbM(q,SEL[topic]))))).concat(bank().filter(q=>q.ctx));let qs;
  if(mode==='ubt'){const OK=w.t?new Set():okSet(),cx=pickCtx(OK),nb=b.filter(q=>!q.ctx&&q.sb!=='rot');const cs=pickBalanced(fresh(nb.filter(q=>q.k==='c'),3,OK),3);qs=pickBalanced(fresh(nb.filter(q=>q.k==='s'),40-cx.length-10,OK),40-cx.length-10).concat(cx,cs,(()=>{const n=10-cs.length,nc=Math.min(5,n),mm=nb.filter(q=>q.k==='m'),A=pickBalanced(fresh(mm.filter(isCalcM),nc,OK),nc);return pickBalanced(fresh(mm.filter(q=>!isCalcM(q)),n-A.length,OK),n-A.length).concat(A)})())}
  else{const p=b.filter(q=>!q.ctx&&q.t===topic&&(!SEL[topic]||sbM(q,SEL[topic]))&&(!lv||q.lv===lv));const n=+$('nCnt').value||10;const pk0=(a,c)=>lv?shuf(a).slice(0,c):pickLv(a,c);const pk=(a,c)=>{const F=COMBO[SEL[topic]];if(!F)return pk0(a,c);const parts=F.map(f=>a.filter(f));let r=[];parts.forEach((P,i)=>{const want=Math.round(c*(i+1)/parts.length)-Math.round(c*i/parts.length);r=r.concat(pk0(P.filter(q=>!r.includes(q)),Math.min(want,P.length)))});return shuf(r.length<c?r.concat(pk0(a.filter(q=>!r.includes(q)),c-r.length)):r)};const m=pk(p.filter(q=>q.k!=='s'),Math.round(n*0.25));qs=pk(p.filter(q=>q.k==='s'),n-m.length).concat(m)}
  if(!qs.length)return;
@@ -1707,7 +1714,7 @@ document.addEventListener('click',async e=>{
 /* ---------- 3. Онлайн сынақ: бәріне бірдей нұсқа ---------- */
 function rng(seed){let x=0;for(const c of String(seed))x=(x*31+c.charCodeAt(0))>>>0;x=x||1;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
 function sshuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function examQs(ex){const r=rng(ex.id),base=BUILT.slice().sort((a,b)=>a.id<b.id?-1:1);
+function examQs(ex){const r=rng(ex.id),base=BUILT.filter(q=>!q.hd).sort((a,b)=>a.id<b.id?-1:1);
  if(ex.t==='ubt'){const nb=base.filter(q=>!q.ctx&&q.sb!=='rot'),g={};base.forEach(q=>{if(q.ctx)(g[q.ctx]=g[q.ctx]||[]).push(q)});
   const ks=Object.keys(g).filter(k=>g[k].length===5).sort();const cx=ks.length?g[ks[Math.floor(r()*ks.length)]]:[];
   const pick=(L,n)=>{const by={};sshuf(L,r).forEach(q=>(by[q.t]=by[q.t]||[]).push(q));const keys=Object.keys(by).sort(),out=[];while(out.length<n&&keys.some(k=>by[k].length))for(const k of keys){if(out.length>=n)break;if(by[k].length)out.push(by[k].shift())}return out};
@@ -1898,7 +1905,7 @@ const shufA=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(
 async function pickPool(k){let tp=null;if(k.indexOf(':')>0){tp=k.split(':')[1];k=k.split(':')[0]}const p=PAID2.pool[k],fs=tp&&p.tpf?p.tpf[tp]:p.load?shufA(p.files.slice()).slice(0,p.load):p.files,Ds=await Promise.all(fs.map(loadChunk));const G=[];
  Ds.forEach((D,di)=>{const m=new Map();D.qs.forEach((q,qi)=>{const g=q.c||('s'+di+'_'+qi);if(!m.has(g))m.set(g,[]);const cx=q.x!=null?(D.cx||[])[q.x]:null;
   m.get(g).push(q.im!=null?{pd:1,tp:q.tp,k:q.k||'s',n:q.n,a:q.a,no:q.no,img:(cx?cx.f.map(i=>D.img[i]):[]).concat(Array.isArray(q.im)?q.im.map(i=>D.img[i]):[D.img[q.im]]),q:cx&&cx.t?cx.t:''}:{k:q.k||'s',L:q.L,tp:q.tp,ex:q.ex||'',n:q.o.length,a:q.a,no:q.no,o:q.o,q:(cx&&cx.t?cx.t+'\n\n':'')+q.t,img:(cx?cx.f:[]).concat(q.f).map(i=>D.img[i])})});G.push(...m.values())});
- G.forEach(g=>g.sort((x,y)=>x.no-y.no));  if(tp){const T=shufA(G.filter(g=>g[0].tp===tp)),out=[];let c=0;for(const g of T){if(c>=p.n)break;out.push(g);c+=g.length}const rk=g=>g.length>1?1:({s:0,c:2,m:3}[g[0].k]||0);return out.sort((a,b)=>rk(a)-rk(b)).flat()}
+ G.forEach(g=>g.sort((x,y)=>x.no-y.no));{const U=new Set(uniqQ(shufA(G.filter(g=>g.length===1).map(g=>g[0]))));for(let i=G.length-1;i>=0;i--)if(G[i].length===1&&!U.has(G[i][0]))G.splice(i,1)}  if(tp){const T=shufA(G.filter(g=>g[0].tp===tp)),out=[];let c=0;for(const g of T){if(c>=p.n)break;out.push(g);c+=g.length}const rk=g=>g.length>1?1:({s:0,c:2,m:3}[g[0].k]||0);return out.sort((a,b)=>rk(a)-rk(b)).flat()}
  const S=shufA(G.filter(g=>g.length===1)),B=shufA(G.filter(g=>g.length>1)),N=p.n;
  if(k==='math'){const by=t=>S.filter(g=>g[0].k===t);const ctx=B.slice(0,1).flat(),cc=by('c').slice(0,2).flat(),mm=by('m').slice(0,3).flat();const ss=by('s').slice(0,N-ctx.length-cc.length-mm.length).flat();
   return ss.sort((a,b)=>a.no-b.no).concat(ctx,cc,mm)}
