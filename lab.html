@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D физика зертханасы</title>
+<meta name="claude:search" content="Қазақ тіліндегі виртуалды 3D физика зертханасы: Кулон заңы, конденсатор, Ом заңы, шамдарды жалғау, Ампер және Лоренц күші, индукция, линза, сыну, дифракция, фотоэффект, Бор атомы, ыдырау, маятник, газ заңдары. Қондырғыны бұрап көруге, параметрін өзгертуге, өлшеу жүргізіп, кесте мен график толтыруға болады. Virtual physics lab, simulation, PhET-style.">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/onest/index.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1916);--card:light-dark(#eef2fc,#172a25);--ink:light-dark(#121933,#edf3ef);--mut:light-dark(#525c79,#a3b7ae);--line:light-dark(#d3dbed,#2b4740);--blue:light-dark(#1c3fd0,#93b1ff);--on:light-dark(#fff,#0d1916);--red:light-dark(#cf2b30,#ff8b7f);--grn:light-dark(#0f7a47,#74e0a9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Onest Variable",Onest,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1{font-size:19px;line-height:1.15;margin:0;font-weight:800}h2{font-size:26px;line-height:1.1;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}h3{font-size:17px;margin:20px 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body class="lock">
+<style>
+header{background:#1c3fd0;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
+header h1{flex:1}header a{color:#fff;font-weight:700;text-decoration:none;padding:9px 0;min-height:44px;display:flex;align-items:center}
+#full{background:#ffffff24;border:0;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
+#gps,#tabs{display:flex;gap:6px;overflow-x:auto;background:#1c3fd0;padding:0 16px;scrollbar-width:none}
+#gps button{flex:none;border:0;background:none;color:#fff;min-height:44px;padding:0 10px 0 0;font-weight:600;font-size:16px;opacity:.75}#gps button[aria-current=true]{opacity:1;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+#tabs{padding:8px 16px;background:light-dark(#dfe7fb,#172a25)}
+#tabs button{flex:none;border:0;border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;padding:0 14px;font-weight:600;font-size:15px}
+#tabs button[aria-current=true]{background:var(--blue);color:var(--on)}
+</style>
+<header><a href="index.html" id="back">← NU-TEST</a><h1>3D физика зертханасы</h1><button id="give" hidden>Рұқсат беру</button><button id="full">Толық экран</button></header>
+<style>
+body.lock #gps,body.lock #tabs,body.lock #lab,body.lock #full{display:none}#give{background:#fff;border:0;color:#1c3fd0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}
+.bx{max-width:460px;margin:7vh auto;padding:0 20px}.bx p{margin:8px 0}.bx input,.bx select{width:100%;min-height:48px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;margin:4px 0 12px}#gI{letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.bx .pr{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--blue);color:var(--on);font-weight:700;text-decoration:none}.bx .se{width:100%;min-height:48px;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:none;font-weight:600}
+#gM{color:var(--red);font-weight:600;min-height:24px}#gd{position:fixed;inset:0;z-index:20;background:#0009;overflow:auto;padding:12px}#gd .bx{background:var(--bg);border-radius:18px;padding:20px;margin:4vh auto}#gO{background:var(--card);border-radius:12px;padding:12px 14px}.cd{display:block;white-space:nowrap;font-size:28px;letter-spacing:.06em}
+@media(max-width:480px){header{gap:8px}header h1{font-size:16px}#give,#full{padding:0 9px;font-size:14px}}
+</style>
+<section id="gate"><div class="bx"><h2>Зертхана жабық</h2><p>3D зертхана тек мұғалім рұқсат берген оқушыларға ашылады. Мұғалімнен алған кодты жазыңыз.</p><p id="gL"></p><form id="gF"><label for="gI">Зертхана коды</label><input id="gI" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX"><button class="pr">Ашу</button></form><p id="gM" role="status"></p></div></section>
+<div id="gd" role="dialog" aria-label="Оқушыға рұқсат беру" hidden><div class="bx"><h2>Оқушыға рұқсат беру</h2><p>Топ пен логиннің нөмірін таңдаңыз. Код тек сол логинге жарайды.</p><label for="gG">Топ</label><select id="gG"></select><label for="gN">Логин нөмірі</label><input id="gN" type="number" inputmode="numeric" min="1" max="99" value="1"><label for="gP">Оқушының WhatsApp нөмірі (міндетті емес)</label><input id="gP" type="tel" placeholder="8 700 000 00 00"><p id="gO"></p><div id="gB" hidden><a class="pr" id="gW" target="_blank" rel="noopener">WhatsApp-қа жіберу</a><button class="se" id="gC">Көшіру</button></div><button class="se" id="gX">Жабу</button></div></div>
+<nav id="gps" aria-label="Бөлімдер"></nav><nav id="tabs" aria-label="Зертханалық жұмыстар"></nav>
+<style>
+#lab{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100dvh - 168px);min-height:480px}
+#stage{position:relative;background:#cfdcf3;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+#reads{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:5px;pointer-events:none;color:#121933}
+#reads div{background:#ffffffe0;border-radius:9px;padding:4px 11px;font-size:15px;font-variant-numeric:tabular-nums}
+#reads b{font-size:17px;margin-left:5px}
+#hint{position:absolute;right:12px;bottom:10px;font-size:13px;color:#33405f;background:#ffffffb8;border-radius:8px;padding:3px 9px;pointer-events:none}
+#msg{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);background:#121933;color:#fff;border-radius:11px;padding:9px 16px;font-weight:600;max-width:88%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}#msg.on{opacity:1}
+#panel{overflow:auto;padding:16px 18px 40px;border-left:1px solid var(--line)}
+#sub{color:var(--mut);margin:0 0 12px;font-size:15px}
+.ct{margin:12px 0}.ct label{display:flex;justify-content:space-between;font-size:15px;font-weight:500}.ct output{font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.ct input{width:100%;height:34px;accent-color:var(--blue);margin:0}
+.sg{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.sg button{flex:1 1 auto;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:4px 10px;font-weight:600;font-size:15px}.sg button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+#acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}#acts button{flex:1 1 130px;min-height:48px;border-radius:12px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;padding:6px 12px}
+#acts button.p{background:var(--blue);color:var(--on)}#acts button.m{background:var(--red);border-color:var(--red);color:light-dark(#fff,#0d1916)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-size:13px;color:var(--mut)}td:first-child,th:first-child{text-align:left}
+#calc{background:var(--card);border-radius:12px;padding:11px 14px;margin:10px 0;font-weight:600}
+#gr{width:100%;height:210px;display:block}
+.lk{border:0;background:none;color:var(--red);font-weight:600;min-height:44px;padding:0}
+details{border-top:1px solid var(--line)}summary{font-weight:700;font-size:17px;min-height:50px;display:flex;align-items:center;cursor:pointer}details ol{margin:0 0 14px;padding-left:22px}details li{margin:5px 0}
+.fm{background:var(--card);border-radius:12px;padding:11px 14px;font-weight:700;font-size:17px;margin:0 0 14px}
+.qz{margin:0 0 16px}.qz p{margin:0 0 6px;font-weight:600}.qz .sg button{flex-basis:100%;text-align:left}.qz .ok{background:var(--grn)!important;color:var(--on)!important}.qz .no{background:var(--red)!important;color:var(--on)!important}
+@media(max-width:860px){#lab{display:block;height:auto;min-height:0}#stage{height:52vh;min-height:320px;position:sticky;top:0;z-index:2}#panel{border:0;overflow:visible}#reads div{font-size:13px;padding:2px 9px}#reads b{font-size:15px}header{padding:6px 14px}#hint{display:none}}
+body.big header,body.big #gps,body.big #tabs{display:none}body.big #lab{height:100dvh}body.big #reads div{font-size:21px;padding:6px 14px}body.big #reads b{font-size:25px}
+#exit{display:none;position:absolute;right:12px;top:12px;border:0;border-radius:10px;background:#121933;color:#fff;min-height:44px;padding:0 14px;font-weight:600}body.big #exit{display:block}
+</style>
+<main id="lab">
+<section id="stage" aria-label="3D қондырғы"><div id="reads"></div><div id="msg" role="status"></div><div id="hint">Тінтуірмен бұраңыз, дөңгелекпен жақындатыңыз</div><button id="exit">Шағын экран</button></section>
+<aside id="panel">
+<h2 id="ttl">Жүктелуде…</h2><p id="sub"></p>
+<div id="ctr"></div><div id="acts"></div>
+<h3>Өлшеу кестесі</h3><div class="scroll"><table id="tb"></table></div><div id="calc"></div><canvas id="gr" aria-label="Өлшеу графигі"></canvas><button class="lk" id="clr">Кестені тазалау</button>
+<details open><summary>Жұмыс барысы</summary><div class="fm" id="fm"></div><ol id="steps"></ol></details>
+<details><summary>Бақылау сұрақтары</summary><div id="quiz"></div></details>
+</aside>
+</main>
+<script src="three-lab.js?v=1a85cda0"></script>
+<script>const DATA='lab-data.json?v=304c76bd';
+/* Қақпа: зертхана коды шифрланған, тек мұғалім код берген логинге ашылады */
+{
+const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=s=>new TextEncoder().encode(s);
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const GROUPS=[['ФМ-1 Мектеп','fm1mektep'],['ФМ-2 Мектеп','fm2mektep'],['ФМ-1 Курс Тамерланский','fm1tam'],['ФМ-2 Тамерланский','fm2tam'],['ФМ-3 Тамерланский','fm3tam'],['ФМ-3 Дулати','fm3dul'],['ФМ-4 Дулати','fm4dul'],['ФМ50/50','fm5050'],['Ақылы курс','kurs']];
+const login=()=>{const s=get('nu-sess');return s&&s.l||''};
+let D=null,H=null;
+if(parent!==window)$('back').onclick=e=>{e.preventDefault();parent.postMessage('lab-close','*')};
+const load=()=>D?Promise.resolve(D):fetch(DATA).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>D=d);
+async function open(id,code){const w=D.w[id];if(!w||norm(code).length<8)return null;const S=crypto.subtle;
+ try{const base=await S.importKey('raw',enc(norm(code)),'PBKDF2',false,['deriveKey']),k=await S.deriveKey({name:'PBKDF2',salt:enc(D.salt+'|'+id),iterations:D.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ return new Uint8Array(await S.decrypt({name:'AES-GCM',iv:b64(w[0])},k,b64(w[1])))}catch(e){return null}}
+async function start(raw){const k=await crypto.subtle.importKey('raw',raw.slice(0,32),'AES-GCM',false,['decrypt']),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.c[0])},k,b64(D.c[1]));
+ if(raw.length>32){H=raw.slice(32);$('give').hidden=false}
+ $('gate').hidden=true;document.body.classList.remove('lock');const s=document.createElement('script');s.textContent=new TextDecoder().decode(pt);document.body.appendChild(s)}
+/* мұғалім: логинге код шығару */
+const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+async function codeFor(l){const k=await crypto.subtle.importKey('raw',H,{name:'HMAC',hash:'SHA-256'},false,['sign']),m=new Uint8Array(await crypto.subtle.sign('HMAC',k,enc(l+'|'+(D.ver[l]||0))));let o='';for(let i=0;i<8;i++)o+=AL[m[i]%AL.length];return o.slice(0,4)+'-'+o.slice(4)}
+async function show(){const l=$('gG').value+'-'+String(+$('gN').value||1).padStart(2,'0');if(!D.w[l]){$('gO').textContent=(D.off||[]).includes(l)?l+' логинінің рұқсаты жабылған.':'Мұндай логин жоқ (нөмір 1-ден 99-ға дейін).';$('gB').hidden=true;return}
+ const c=await codeFor(l),t=`NU-TEST: 3D физика зертханасы\n1) https://nutest-kz.github.io сайтына өз логиніңізбен кіріңіз (${l})\n2) «3D зертхана» батырмасын басыңыз\n3) Кодты жазыңыз: ${c}\nКод тек сіздің логиніңізге жарайды.`;let p=$('gP').value.replace(/\D/g,'');if(p.length===11&&p[0]==='8')p='7'+p.slice(1);if(p.length===10)p='7'+p;
+ $('gO').innerHTML=`Логин: <b>${l}</b><br>Зертхана коды: <b class="cd">${c}</b>`;$('gB').hidden=false;$('gW').href='https://wa.me/'+(p.length===11?p:'')+'?text='+encodeURIComponent(t);$('gC').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('gC').textContent='Көшірілді'}catch(e){$('gC').textContent='Кодты қолмен көшіріңіз'}setTimeout(()=>$('gC').textContent='Көшіру',1800)}}
+$('gG').innerHTML=GROUPS.map(g=>`<option value="${g[1]}">${g[0]}</option>`).join('');
+['gG','gN','gP'].forEach(i=>$(i).addEventListener('input',show));
+$('give').onclick=()=>{$('gd').hidden=false;show()};$('gX').onclick=()=>$('gd').hidden=true;$('gd').onclick=e=>{if(e.target===$('gd'))$('gd').hidden=true};
+$('gF').onsubmit=async e=>{e.preventDefault();const m=$('gM'),c=$('gI').value,l=login();m.textContent='Тексерілуде…';
+ try{await load()}catch(x){m.textContent='Жүктелмеді. Интернетті тексеріп, қайта басыңыз.';return}
+ let r=await open('*',c);if(r){put('nu-lab-t',norm(c));return start(r)}
+ if(!l){m.textContent='Алдымен NU-TEST-ке өз логиніңізбен кіріңіз, содан кейін кодты жазыңыз.';return}
+ r=await open(l,c);if(r){put('nu-lab-c',{l,c:norm(c)});return start(r)}
+ m.textContent=(D.off||[]).includes(l)?'Сіздің рұқсатыңыз жабылған. Мұғаліміңізге хабарласыңыз.':`Код қате немесе ${l} логиніне берілмеген.`};
+(async()=>{const l=login(),t=get('nu-lab-t'),s=get('nu-lab-c');$('gL').textContent=l?'Сіздің логиніңіз: '+l:'Сіз әлі логинмен кірмегенсіз.';
+ if(!t&&!(s&&s.l===l)){return}$('gM').textContent='Ашылуда…';try{await load();let r=t&&await open('*',t);if(!r&&s&&s.l===l)r=await open(l,s.c);if(r)return start(r);put('nu-lab-t',null);put('nu-lab-c',null);$('gM').textContent='Кодты қайта енгізіңіз.'}catch(e){$('gM').textContent='Жүктелмеді. Бетті жаңартып көріңіз.'}})();
+}
+</script>
+</body>
+</html>

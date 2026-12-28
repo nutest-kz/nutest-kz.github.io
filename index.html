@@ -345,6 +345,7 @@ header{background:var(--hdr);-webkit-backdrop-filter:saturate(1.4) blur(14px);ba
  nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:3px;background:var(--red);transform:rotate(-1.2deg)}
 }
 #mainNav a.on{color:var(--blue)}
+.lab-card{display:flex;align-items:center;gap:14px;margin:14px 0;padding:14px 18px;border-radius:16px;background:#cf2b30;color:#fff!important;text-decoration:none}.lab-card svg{flex:none}.lab-card b{display:block;font-size:20px;line-height:1.2}.lab-card small{display:block;font-size:15px;line-height:1.35;margin-top:2px;color:#fff}.lab-card:hover{background:#b3242a}
 /* cards & buttons */
 .card{border-radius:20px;box-shadow:var(--shadow);padding:20px}
 .btn{border-radius:14px;transition:transform .12s ease,background-color .15s,box-shadow .15s}
@@ -434,7 +435,7 @@ body.exam .foot{display:none}
 <header><div class="bar">
 <a class="logo" href="#home"><i></i>NU-TEST</a>
 <button class="burger" id="burger" aria-label="Мәзір" aria-expanded="false"><span></span><span></span></button>
-<nav id="mainNav"><a href="#home" data-v="home">Басты</a><a href="#cab" data-v="cab">Кабинет</a><a href="#theory" data-v="theory">Теория</a><a href="#formulas" data-v="formulas">Формулалар</a><a href="#teacher" data-v="teacher" id="navT" class="hidden">Мұғалім</a><a href="#tw" data-v="tw" id="navTW" class="hidden">👨‍🏫 Мұғалім</a></nav>
+<nav id="mainNav"><a href="#home" data-v="home">Басты</a><a href="#cab" data-v="cab">Кабинет</a><a href="#theory" data-v="theory">Теория</a><a href="#formulas" data-v="formulas">Формулалар</a><a href="lab.html">Зертхана</a><a href="#teacher" data-v="teacher" id="navT" class="hidden">Мұғалім</a><a href="#tw" data-v="tw" id="navTW" class="hidden">👨‍🏫 Мұғалім</a></nav>
 </div></header>
 <main>
 <section id="v-home">
@@ -445,6 +446,7 @@ body.exam .foot{display:none}
 <a class="au-card ig" href="https://instagram.com/the_nurekeee" target="_blank" rel="noopener"><span class="au-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></span><span><b>Instagram</b><small>@the_nurekeee</small></span><i aria-hidden="true">→</i></a>
 <a class="au-card tg" href="https://t.me/physicanureke" target="_blank" rel="noopener"><span class="au-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.6.1 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3.3-15.6c.2-.9-.7-1.7-1.6-1.4zM9.6 14.3l8.3-7.4-6.6 8.5-.3 3.2-1.4-4.3z"/></svg></span><span><b>Telegram</b><small>@physicanureke</small></span><i aria-hidden="true">→</i></a>
 </div>
+<a class="lab-card" href="lab.html"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="3.4" fill="#fff"/></svg><span><b>3D зертхана</b><small>16 қондырғы. Мұғалім рұқсат берген оқушыларға ашық</small></span></a>
 <div class="au-stats"><div><b id="stQ">2800+</b><small>тест сұрағы</small></div><div><b id="auC">80+</b><small>контекст</small></div><div><b id="stT">50</b><small>тақырып теориясы</small></div></div>
 </div>
 <div class="hero">
@@ -1201,6 +1203,8 @@ function route(){show((location.hash||'#home').slice(1))}
 {const hd=document.querySelector('header'),bg=$('burger');if(bg&&hd){bg.onclick=e=>{e.stopPropagation();const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};$('mainNav').addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!hd.contains(e.target)){hd.classList.remove('open');bg.setAttribute('aria-expanded','false')}})}}
 window.nuResume=t=>{TS=t;clearInterval(tick);tick=setInterval(upTimer,1000);upTimer();renderQ();go('test')};
 window.addEventListener('hashchange',route);
+/* 3D зертхана: сайтта бөлек бет, claude.ai ішінде осы беттің үстінен ашылады */
+if(!/github\.io$/.test(location.hostname))document.querySelectorAll('a[href="lab.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=document.createElement('iframe');f.src='lab.html';f.title='3D зертхана';f.allow='fullscreen';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#fff';document.body.appendChild(f);document.documentElement.style.overflow='hidden';const off=m=>{if(m.source===f.contentWindow&&m.data==='lab-close'){f.remove();document.documentElement.style.overflow='';removeEventListener('message',off)}};addEventListener('message',off)}));
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 let mcb=null;function ask(t,cb,one){$('mText').textContent=t;mcb=cb;$('mNo').classList.toggle('hidden',!!one);$('mYes').textContent=one?'Түсінікті':'Иә';$('modal').classList.add('on')}
 $('mNo').onclick=()=>{$('modal').classList.remove('on')};$('mYes').onclick=()=>{$('modal').classList.remove('on');mcb&&mcb()};
