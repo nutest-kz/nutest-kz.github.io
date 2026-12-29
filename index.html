@@ -534,7 +534,7 @@ body.exam .foot{display:none}
 <div id="twP-kick" class="twp hidden"><div class="card"><p class="sm mut" style="margin-top:0">Ереже бұзып (2 рет шығып немесе 5 секундтан көп жоқ болып) тесті тоқтатылған оқушылар. <b>▶ Жалғастыру</b> — оқушы тоқтаған жерінен, қалған уақытымен жалғастырады. <b>🔁 Қайта тапсыру</b> — тест басынан, толық уақытпен басталады. Оқушының экранында 10 секунд ішінде ашылады.</p><div id="twKick"></div></div></div>
 <div id="twP-res" class="twp hidden"><div class="twstat" id="twStat"></div><div class="card"><div class="twf"><select id="twG"><option value="">Барлық топ</option></select><select id="twD"><option value="1">Бүгін</option><option value="2">Кеше</option><option value="7" selected>Соңғы 7 күн</option><option value="30">Соңғы 30 күн</option><option value="0">Барлығы</option></select><select id="twT"><option value="">Барлық тест</option></select><input id="twQ" placeholder="Оқушы аты немесе логин…"></div><div id="twRes" style="margin-top:12px"></div></div></div>
 <div id="twP-st" class="twp hidden"><div class="card"><div class="twf"><select id="twG2"><option value="">Барлық топ</option></select><select id="twD2"><option value="7">Соңғы 7 күн</option><option value="30" selected>Соңғы 30 күн</option><option value="0">Барлығы</option></select></div><div id="twSt" style="margin-top:12px"></div></div></div>
-<div id="twP-acc" class="twp hidden"><div class="card"><p class="sm mut" style="margin-top:0">Жаңа оқушы WhatsApp-қа өтінім жазғанда: топты таңдаңыз (келесі бос нөмір өзі қойылады), оқушының нөмірін жазып, «Логин беру» → «WhatsApp-қа жіберу» басыңыз. Логин мен құпиясөз оқушыға бірден барады. Құпиясөздер ешқашан өзгермейді.</p><div class="twf"><select id="twAG"></select><input id="twAN" type="number" min="1" max="99" value="1" style="max-width:90px" title="Нөмір (келесі бос нөмір өзі қойылады)"></div><div class="twf" style="margin-top:8px"><input id="twAPh" type="tel" inputmode="tel" placeholder="Оқушының WhatsApp нөмірі (міндетті емес)"><button class="btn p" id="twAB">Логин беру</button></div><div id="twAOut" style="margin-top:12px"></div><h3 style="margin:18px 0 6px">Тіркелген оқушылар</h3><input id="twAQ" placeholder="Аты немесе логин…"><div id="twAList" style="margin-top:10px"></div></div></div>
+<div id="twP-acc" class="twp hidden"><div class="card"><p class="sm mut" style="margin-top:0">Жаңа оқушы WhatsApp-қа өтінім жазғанда: топты таңдаңыз (келесі бос нөмір өзі қойылады), оқушының нөмірін жазып, «Логин беру» → «WhatsApp-қа жіберу» басыңыз. Логин мен құпиясөз оқушыға бірден барады. Құпиясөздер ешқашан өзгермейді.</p><div class="twf"><select id="twAG"></select><input id="twAN" type="number" min="1" max="99" value="1" style="max-width:90px" title="Нөмір (келесі бос нөмір өзі қойылады)"></div><div class="twf" style="margin-top:8px"><input id="twAPh" type="tel" inputmode="tel" placeholder="Оқушының WhatsApp нөмірі (міндетті емес)"><button class="btn p" id="twAB">Логин беру</button></div><div id="twAOut" style="margin-top:12px"></div><h3 style="margin:18px 0 6px">Тіркелген оқушылар</h3><p class="sm mut" style="margin:0 0 8px"><b>Шығару</b> батырмасын бассаңыз, оқушы платформаға кіре алмайды. <b>Қайтару</b> бассаңыз, бұрынғы логинімен қайта кіреді.</p><div class="twf"><select id="twAF" aria-label="Топ"><option value="">Барлық топ</option></select><input id="twAQ" placeholder="Аты немесе логин…"><button class="btn" id="twAX" type="button">Шығарылғандар: 0</button></div><div id="twAList" style="margin-top:10px"></div></div></div>
 </section>
 <section id="v-teacher" class="hidden">
 <h1>Мұғалім бөлімі</h1>
@@ -1221,6 +1221,7 @@ $('loginF').onsubmit=async e=>{e.preventDefault();const l=normL($('lgL').value),
  if(!l||!p||!$('lgN').value.trim()){m.textContent='Аты-жөніңізді, логин мен құпиясөзді жазыңыз.';return}
  if(p!==passFor(l)){m.textContent='Логин немесе құпиясөз қате.';return}
  $('lgB').disabled=true;$('lgB').textContent='Тексерілуде…';await Promise.race([ready,new Promise(r=>setTimeout(r,10000))]);$('lgB').disabled=false;$('lgB').textContent='Кіру';
+ if(window.nuBanQ&&/github\.io$|^localhost$|^127\./.test(location.hostname)){$('lgB').disabled=true;$('lgB').textContent='Тексерілуде…';let bn=false;try{bn=await window.nuBanQ(l)}catch(e){}$('lgB').disabled=false;$('lgB').textContent='Кіру';if(bn){m.textContent='Сізге кіру жабылған. Мұғаліміңізге хабарласыңыз.';return}}
  let n=$('lgN').value.trim()||l,c=gpref(l);
  if(db){try{const d=await db.doc('students/'+l).get();if(!d.exists){m.textContent='Бұл логин тіркелмеген. Мұғаліміңізге хабарласыңыз.';return}const v=d.data();if(v.blocked){m.textContent='Сізге кіру жабылған. Мұғаліміңізге хабарласыңыз.';return}n=String(v.name||n);c=MOVED[l]||gname(v.cls||c)}catch(err){}}
  sess={l,n,c,kv:KV};ls.set('nu-sess',sess);$('lgP').value='';renderMe();renderHist()};
@@ -2047,9 +2048,20 @@ function drawSt(){const box=$('twSt');if(!box||!TW.data)return;const R=filt($('t
  const L=Object.values(by).sort((a,b)=>(b.c?b.p/b.c:-1)-(a.c?a.p/a.c:-1));
  if(!L.length){box.innerHTML='<p class="mut">Нәтиже жоқ.</p>';return}
  box.innerHTML='<div class="twtw"><table class="twt"><tr><th>№</th><th>Оқушы</th><th>Тест саны</th><th>Орташа</th><th>Ең жақсы</th><th>Соңғы тест</th></tr>'+L.map((o,i)=>`<tr><td>${o.c?(['🥇','🥈','🥉'][i]||i+1):'—'}</td><td><a data-twq="${e_(o.l)}">${e_(o.n)}</a><div class="m">${e_(o.g)} · ${e_(o.l)}</div></td><td>${o.c||'<span style="color:#c03a3a">❌ 0</span>'}${o.v?'<div class="m">⚠️ '+o.v+' рет шыққан</div>':''}</td><td>${o.c?`<span class="pc ${pcC(o.p/o.c)}">${Math.round(o.p/o.c*100)}%</span>`:''}</td><td>${o.c?Math.round(o.best*100)+'%':''}</td><td class="m">${o.last?fmtD(o.last):'—'}</td></tr>`).join('')+'</table></div>'}
-function drawAcc(){const box=$('twAList');if(!box)return;const q=String($('twAQ').value||'').trim().toLowerCase();const st=(TW.data&&TW.data.st)||[];
- const L=st.filter(s=>!q||s[0].toLowerCase().includes(q)||s[2].toLowerCase().includes(q)).slice(0,200);
- box.innerHTML=L.length?'<div class="twtw"><table class="twt"><tr><th>Оқушы</th><th>Логин</th><th>Құпиясөз</th></tr>'+L.map(s=>`<tr><td>${e_(s[0])}<div class="m">${e_(s[1])}</div></td><td><b>${e_(s[2])}</b></td><td><b>${e_(passFor(normL(s[2])))}</b></td></tr>`).join('')+'</table></div>':'<p class="mut sm">Тізім бос.</p>'}
+/* тіркелген оқушылар: нәтижелер кестесі + негізгі тізім; шығару / қайтару */
+function allSt(){const o=new Map(),nr=l=>normL(String(l||'')),put=(n,g,l,t)=>{l=nr(l);if(!l||l==='mugalim'||!/-\d+$/.test(l))return;const x=o.get(l);if(!x)o.set(l,{n:String(n||l),g:String(g||''),l,at:t||0});else if(t&&t>=x.at){x.at=t;if(n&&!x.fix)x.n=String(n);if(g)x.g=String(g)}};
+ try{Object.values(NU_SEED).forEach(v=>{if(!v||!v.login)return;put(v.name,gname(v.cls||''),v.login,0);const x=o.get(nr(v.login));if(x)x.fix=1})}catch(e){}
+ ((TW.data&&TW.data.st)||[]).forEach(r=>put(r[0],r[1],r[2],0));((TW.data&&TW.data.rows)||[]).forEach(r=>put(r[2],r[1],r[3],r[0]));(ls.get('nu-issued',[])||[]).forEach(l=>{if(!o.has(nr(l)))put('Жаңа логин',gpref(nr(l)),l,0)});
+ Object.entries(TW.bans||{}).forEach(([l,b])=>{if(!o.has(l))put(b.n||l,gpref(l),l,0)});return[...o.values()].sort((a,b)=>a.l.localeCompare(b.l))}
+async function loadBans(){if(!tok())return;try{const d=await jp('who=ban&k='+tok(),20000);if(d&&d.ok){TW.bans=d.bans||{};TW.banErr=0}else TW.banErr=1}catch(e){TW.banErr=1}drawAcc()}
+let accOnly='',banBusy='';
+function drawAcc(){const box=$('twAList');if(!box)return;const B=TW.bans||{},q=String($('twAQ').value||'').trim().toLowerCase(),g=$('twAF')?$('twAF').value:'',A=allSt(),nb=A.filter(s=>B[s.l]).length;const F=$('twAF');if(F){const gs=[...new Set(A.map(s=>s.g).filter(Boolean))].sort(),sg=gs.join();if(F.dataset.s!==sg){F.dataset.s=sg;F.innerHTML='<option value="">Барлық топ</option>'+gs.map(x=>`<option${x===g?' selected':''}>${e_(x)}</option>`).join('')}}
+ const bt=$('twAX');if(bt){bt.textContent=accOnly?'Барлық оқушыны көрсету':`Шығарылғандар: ${nb}`;bt.classList.toggle('p',!!accOnly)}
+ const L=A.filter(s=>(!g||s.g===g)&&(!accOnly||B[s.l])&&(!q||s.n.toLowerCase().includes(q)||s.l.includes(q)));
+ box.innerHTML=(TW.banErr?'<p class="sm" style="color:#c03a3a">Шығарылғандар тізімі жүктелмеді. «Жаңарту» батырмасын басыңыз.</p>':'')+(L.length?`<p class="sm mut" style="margin:0 0 8px">${L.length} оқушы</p><div class="twtw"><table class="twt"><tr><th>Оқушы</th><th>Логин / құпиясөз</th><th>Әрекет</th></tr>`+L.map(s=>{const b=B[s.l];return`<tr${b?' style="background:#fdecec"':''}><td><b>${e_(s.n)}</b><div class="m">${e_(s.g)}${s.at?' · соңғы тест '+fmtD(s.at):''}</div>${b?'<div class="m" style="color:#c03a3a"><b>⛔ Шығарылған'+(b.ts?' · '+fmtD(b.ts):'')+'</b></div>':''}</td><td><b>${e_(s.l)}</b><div class="m">${e_(passFor(s.l))}</div></td><td>${banBusy===s.l?'⏳':b?`<button class="btn sm p" data-ban="off" data-bl2="${e_(s.l)}">Қайтару</button>`:`<button class="btn sm" style="color:#c03a3a;border-color:#e7a9a9" data-ban="on" data-bl2="${e_(s.l)}">Шығару</button>`}</td></tr>`}).join('')+'</table></div>':'<p class="mut sm">'+(TW.data?'Ешкім табылмады.':'Жүктелуде…')+'</p>')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ban]');if(!b||!tok()||banBusy)return;const l=b.dataset.bl2,on=b.dataset.ban==='on',s=allSt().find(x=>x.l===l);if(!s)return;
+ const run=async()=>{banBusy=l;drawAcc();try{const d=await jp('ban='+encodeURIComponent(l)+'&a='+(on?'on':'off')+'&n='+encodeURIComponent(s.n.slice(0,30))+'&k='+tok(),25000);if(d&&d.err==='auth'){ls.del('nu-tw');navUp();location.hash='home';return}if(!d||!d.ok)throw 0;TW.bans=d.bans||{};TW.banErr=0}catch(x){ask('Команда жетпеді. Интернетті тексеріп, қайта басыңыз.',null,1)}finally{banBusy='';drawAcc()}};
+ if(on)ask(s.n+' ('+l+') платформадан шығарылсын ба? Ол енді ешбір құрылғыдан кіре алмайды. Нәтижелері кестеде қалады, кейін қайтара аласыз.',run);else run()});
 function usedNums(gp){const s=new Set();const add=l=>{l=String(l||'').toLowerCase();if(l.startsWith(gp+'-')){const n=parseInt(l.slice(gp.length+1),10);if(n)s.add(n)}};
  ((TW.data&&TW.data.rows)||[]).forEach(r=>add(r[3]));((TW.data&&TW.data.st)||[]).forEach(r=>add(r[2]));(ls.get('nu-issued',[])||[]).forEach(add);return s}
 function nextFree(){const g=$('twAG').value,gp=(GROUPS.find(x=>x[0]===g)||[])[1];if(!gp)return;const u=usedNums(gp);let n=1;while(u.has(n)&&n<99)n++;$('twAN').value=n}
@@ -2091,18 +2103,18 @@ function drawKick(){const box=$('twKick');if(!box)return;const K=((TW.live&&TW.l
 async function grant(id,a,btn){btn.disabled=true;const o=btn.textContent;btn.textContent='…';
  try{const d=await jp('grant='+encodeURIComponent(id)+'&a='+a+'&k='+tok(),15000);if(d&&d.err==='auth'){ls.del('nu-tw');navUp();location.hash='home';return}}catch(e){btn.textContent='Қате, қайта басыңыз';btn.disabled=false;return}
  btn.textContent=o;loadLive()}
-function setTab(t){TW.tab=t;document.querySelectorAll('#twTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tw===t));document.querySelectorAll('.twp').forEach(p=>p.classList.toggle('hidden',p.id!=='twP-'+t));if(t==='live'||t==='kick')loadLive()}
+function setTab(t){TW.tab=t;document.querySelectorAll('#twTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tw===t));document.querySelectorAll('.twp').forEach(p=>p.classList.toggle('hidden',p.id!=='twP-'+t));if(t==='live'||t==='kick')loadLive();if(t==='acc'){drawAcc();loadBans()}}
 function initTW(){if(!$('v-tw')||$('v-tw').dataset.ok)return;$('v-tw').dataset.ok=1;
  $('twTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tw)};
- $('twRef').onclick=()=>{loadRes(true);loadLive()};
+ $('twRef').onclick=()=>{loadRes(true);loadLive();loadBans()};
  $('twOut').onclick=()=>{ls.del('nu-tw');TW.data=null;if(sess&&sess.tw){sess=null;ls.del('nu-sess');try{renderMe()}catch(e){}}navUp();location.hash='home'};
  ['twG','twD','twT'].forEach(id=>$(id).onchange=()=>{resLim=150;drawRes()});$('twQ').oninput=()=>{resLim=150;drawRes()};
- ['twG2','twD2'].forEach(id=>$(id).onchange=drawSt);$('twAQ').oninput=drawAcc;$('twAB').onclick=accShow;$('twAG').onchange=nextFree;
+ ['twG2','twD2'].forEach(id=>$(id).onchange=drawSt);$('twAQ').oninput=drawAcc;$('twAF').onchange=drawAcc;$('twAX').onclick=()=>{accOnly=accOnly?'':'1';drawAcc()};$('twAB').onclick=accShow;$('twAG').onchange=nextFree;
  $('v-tw').addEventListener('click',e=>{const a=e.target.closest('[data-twq]');if(a){$('twQ').value=a.dataset.twq;$('twD').value='0';$('twG').value='';$('twT').value='';setTab('res');drawRes();return}
   const k=e.target.closest('[data-kg]');if(k){grant(k.dataset.kid,k.dataset.kg,k);return}
   if(e.target.id==='twMore'){resLim+=300;drawRes()}});
  grpOpts('twAG')}
-function enterTW(){if(location.hash!=='#tw'||!tok())return;initTW();loadRes(false);loadLive()}
+function enterTW(){if(location.hash!=='#tw'||!tok())return;initTW();loadRes(false);loadLive();loadBans()}
 window.addEventListener('hashchange',()=>setTimeout(enterTW,50));setTimeout(enterTW,300);
 setInterval(()=>{if(location.hash==='#tw'&&tok()&&!document.hidden){loadLive();if((TW.tab==='res'||TW.tab==='st')&&Date.now()-TW.at>60000)loadRes(true)}},15000);
 
@@ -2149,6 +2161,12 @@ async function cpoll(){const t=TS;if(!t||!t.w||t.w.t||cbusy)return;const n=Date.
 setInterval(cpoll,1000);
 /* тоқтатылған кезде бетті жаңартса да, тест тоқтаған күйінде қалады */
 setTimeout(()=>{const t=ls.get('nu-pause',null);if(!t||TS)return;if(!t.pz||Date.now()-t.pz.at>3*864e5||(sess&&sess.l!==t.w.l)){ls.del('nu-pause');return}t.end=Date.now()+t.pz.left;window.nuResume(t);pzShow()},700);
+/* ---- оқушы: платформадан шығарылған болса, кіргізбейміз ---- */
+const banQ=l=>jp('who=ban&l='+encodeURIComponent(l),12000).then(d=>!!(d&&d.b));
+window.nuBanQ=banQ;
+function banOut(){if(TS&&TS.w&&!TS.w.t){try{clearInterval(tick);TS=null;ls.del('nu-pause');ls.del('nu-kick')}catch(e){}}sess=null;ls.del('nu-sess');try{renderMe()}catch(e){}location.hash='home';setTimeout(()=>{const m=$('lgMsg');if(m)m.textContent='Сізге кіру жабылған. Мұғаліміңізге хабарласыңыз.';ask('Мұғалім сізді платформадан шығарды. Сұрағыңыз болса, мұғаліміңізге хабарласыңыз.',null,1)},400)}
+async function banChk(){if(!sess||sess.t||sess.tw||!sess.l||document.hidden)return;const l=sess.l;try{if(await banQ(l)&&sess&&sess.l===l)banOut()}catch(e){}}
+setTimeout(banChk,1500+Math.random()*2500);setInterval(banChk,180000);
 setTimeout(kbar,500);setInterval(()=>{kbar();if(ls.get('nu-kick',null)&&!document.hidden)kpoll(false)},10000);
 })();
 
