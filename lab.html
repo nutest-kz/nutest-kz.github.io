@@ -19,12 +19,12 @@ h1{font-size:19px;line-height:1.15;margin:0;font-weight:800}h2{font-size:26px;li
 </head>
 <body class="lock">
 <style>
-header{background:#1c3fd0;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
+header{background:#0a0f1a;color:#fff;border-bottom:1px solid #232f47;display:flex;align-items:center;gap:12px;padding:10px 16px}
 header h1{flex:1}header a{color:#fff;font-weight:700;text-decoration:none;padding:9px 0;min-height:44px;display:flex;align-items:center}
 #full{background:#ffffff24;border:0;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
-#gps,#tabs{display:flex;gap:6px;overflow-x:auto;background:#1c3fd0;padding:0 16px;scrollbar-width:none}
+#gps,#tabs{display:flex;gap:6px;overflow-x:auto;background:#0a0f1a;padding:0 16px;scrollbar-width:none}
 #gps button{flex:none;border:0;background:none;color:#fff;min-height:44px;padding:0 10px 0 0;font-weight:600;font-size:16px;opacity:.75}#gps button[aria-current=true]{opacity:1;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
-#tabs{padding:8px 16px;background:light-dark(#dfe7fb,#172a25)}
+#tabs{padding:8px 16px;background:#0f1626}
 #tabs button{flex:none;border:0;border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;padding:0 14px;font-weight:600;font-size:15px}
 #tabs button[aria-current=true]{background:var(--blue);color:var(--on)}
 </style>
@@ -77,7 +77,7 @@ body.big header,body.big #gps,body.big #tabs{display:none}body.big #lab{height:1
 <style>
 #all{display:none;background:#fff;border:0;color:#1c3fd0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}body:not(.gal):not(.lock) #all{display:block}
 #gal{display:none}body.gal #gal{display:block}body.gal #lab,body.gal #gps,body.gal #tabs,body.gal #full{display:none}body.gal header{padding-left:max(16px,calc(50vw - 640px));padding-right:max(16px,calc(50vw - 640px))}body.gal{background:light-dark(#f4f7ff,#0d1916)}
-.gh{background:#1c3fd0;color:#fff;padding:18px max(16px,calc(50vw - 640px)) 26px}.gh p{margin:0 0 14px;font-size:clamp(20px,2.6vw,30px);line-height:1.2;font-weight:700;letter-spacing:-.015em;max-width:26ch}
+.gh{background:#0a0f1a;color:#fff;padding:18px max(16px,calc(50vw - 640px)) 26px}.gh p{margin:0 0 14px;font-size:clamp(20px,2.6vw,30px);line-height:1.2;font-weight:700;letter-spacing:-.015em;max-width:26ch}
 .gs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#gq{flex:1 1 260px;max-width:460px;min-height:50px;border:0;border-radius:12px;padding:0 16px;font-size:17px;background:#fff;color:#121933}#gq::placeholder{color:#5b6685}#gn{font-weight:600}
 #gk{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px max(16px,calc(50vw - 640px));background:light-dark(#f4f7ff,#0d1916);border-bottom:1px solid var(--line)}
 #gk button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:22px;min-height:44px;padding:0 15px;font-weight:600;font-size:15px}#gk em{font-style:normal;margin-left:7px;color:var(--mut);font-weight:500}#gk button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}#gk button[aria-pressed=true] em{color:inherit}
@@ -86,20 +86,49 @@ body.big header,body.big #gps,body.big #tabs{display:none}body.big #lab{height:1
 .im i{position:absolute;left:8px;bottom:8px;background:#121933d9;color:#fff;font-style:normal;font-size:13px;font-weight:600;border-radius:7px;padding:2px 8px}.gc b{display:block;font-size:17px;line-height:1.25}.gc small{display:block;font-size:14px;line-height:1.35;color:var(--mut);margin-top:3px}.ge{padding:30px 0;font-size:17px}
 @media(max-width:620px){.gc{grid-template-columns:1fr 1fr;gap:18px 12px}.gc b{font-size:15px}.gc small{font-size:13px}.gh{padding-bottom:18px}#gl h2{font-size:20px}#all{padding:0 10px;font-size:14px}body:not(.gal):not(.lock) header h1{display:none}body:not(.gal):not(.lock) #all{margin-right:auto}}
 </style>
-<div id="gal"><div class="gh"><p>Қондырғыны таңдап, тәжірибені өзіңіз жасап көріңіз</p><div class="gs"><input id="gq" type="search" placeholder="Іздеу: ток, линза, энергия" aria-label="Қондырғы іздеу" autocomplete="off"><span id="gn" role="status"></span></div></div><nav id="gk" aria-label="Бөлімдер бойынша сүзу"></nav><div id="gl"></div></div>
+<div id="gal"><div class="gh"><h2>Виртуалды физика зертханасы</h2><p>Қондырғыны таңдап, тәжірибені өз қолыңызбен жасаңыз</p><div class="gs"><input id="gq" type="search" placeholder="Іздеу: ток, линза, энергия" aria-label="Қондырғы іздеу" autocomplete="off"><span id="gn" role="status"></span></div></div><nav id="gk" aria-label="Бөлімдер бойынша сүзу"></nav><div id="gl"></div></div>
+<style>
+.gh{background:linear-gradient(90deg,#0a0f1af2 0%,#0a0f1ac9 34%,#0a0f1a33 72%,#0a0f1a1a),var(--hero,none) 60% 38%/cover #0a0f1a!important;padding-top:clamp(40px,8vw,104px)!important;padding-bottom:clamp(28px,4vw,52px)!important}.gh h2{font-size:clamp(30px,4.6vw,56px);line-height:1.04;max-width:13ch;margin:0 0 12px;text-wrap:balance}.gh p{font-size:clamp(17px,1.7vw,21px)!important;font-weight:500!important;max-width:34ch!important;margin-bottom:22px!important}
+body.gal #gn{background:#0a0f1acc;padding:6px 12px;border-radius:10px}
+/* зертхана көрінісі: кәсіби қараңғы панель */
+body.lv{--bg:#0d1320;--card:#141c2d;--ink:#e9eefa;--mut:#9aa7c2;--line:#26324b;--blue:#7ea4ff;--on:#081021;--red:#ff8377;--grn:#74e0a9;color-scheme:dark}
+#hs i{width:34px!important;height:34px!important;left:-17px!important;top:-17px!important;border:2px solid #fff!important;background:none!important;box-shadow:0 0 0 1.5px #0a0f1a99,inset 0 0 0 1.5px #0a0f1a66!important;opacity:.7;transition:opacity .2s}#hs i::after{display:none}#hs i.h,#hs i.a{opacity:1;border-color:#ffd23e!important;border-width:3px!important}
+#msg{width:max-content}
+.gsu{display:none}
+#sbt{position:absolute;right:12px;top:12px;z-index:2;display:flex;gap:8px}#sbt button{display:grid;place-items:center;min-width:44px;min-height:44px;border:0;border-radius:12px;background:#0a0f1ad9;color:#fff;padding:0}#sbt button:hover{background:#1b2740}#lt[aria-pressed=true]{color:#ffd23e}
+#exit{position:static!important;padding:0 14px!important;display:none!important}body.big #exit{display:block!important}
+#hint{right:124px!important;top:20px!important;background:#0a0f1ab3!important;color:#fff!important}body.big #hint{display:none}
+#go1{background:#7ea4ff!important;color:#081021!important}#mt{background:#0a0f1ad9!important;color:#fff!important}
+#stage{background:#0a0f1a!important}#stage::after{display:none}#stage.in canvas{animation:fin .7s ease-out}@keyframes fin{from{opacity:0}}
+#col{display:flex;flex-direction:column;min-height:0}#col #stage{flex:1;min-height:0}
+#reads{position:static;flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex-direction:initial;gap:10px;padding:10px 12px;background:#0a0f1a;pointer-events:auto;color:#e9eefa}
+#reads button{position:relative;display:block;text-align:left;border:1px solid #26324b;border-radius:12px;background:#141c2d;padding:8px 12px 9px;overflow:hidden;font-variant-numeric:tabular-nums}#reads span{display:block;font-size:13.5px;line-height:1.25;color:#9aa7c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#reads b{display:block;margin:2px 0 0;font-size:20px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}#reads canvas{display:block;width:100%;height:22px;margin-top:3px}#reads .t canvas{visibility:hidden}#reads button[aria-pressed=true]{border-color:#7ea4ff}
+#lg{display:block;width:100%;height:150px;color:#9aa7c2}#lgc h3{margin:18px 0 6px}#lgt{color:var(--blue)}
+.fm{border:1px solid var(--line);font-size:18px;line-height:1.45;margin:0 0 12px}
+body.lv #acts button.m{color:#1d0806}
+@media(min-width:1100px){body.lv:not(.big):not(.lock){display:grid;grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh;overflow:hidden}body.lv:not(.big) header{grid-column:1/-1}body.lv:not(.big) #tabs{display:none}
+body.lv:not(.big) #gps{display:block;overflow:auto;padding:12px 10px 20px;border-right:1px solid #232f47;scrollbar-width:thin;scrollbar-color:#26324b transparent}body.lv #gps button{display:block;width:100%;text-align:left;padding:0 12px;border-radius:10px;font-size:15.5px;opacity:1;color:#c3cde2;text-decoration:none!important}body.lv #gps button:hover{background:#141c2d}body.lv #gps>button[aria-current=true]{color:#fff;font-weight:700}
+.gsu{display:block;margin:0 0 8px 12px;border-left:1px solid #26324b;padding-left:6px}body.lv #gps .gsu button{min-height:38px;font-size:14.5px;font-weight:500}body.lv #gps .gsu button[aria-current=true]{background:#7ea4ff;color:#081021;font-weight:700}
+body.lv:not(.big) #lab{height:auto;min-height:0;grid-template-columns:minmax(0,1fr) 372px}}
+@media(max-width:860px){#col{position:sticky;top:0;z-index:3}#stage{position:relative!important;height:46vh!important;min-height:290px!important;flex:none!important}#reads{display:flex;gap:8px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}#reads button{flex:0 0 auto;min-width:118px;padding:5px 10px 6px}#reads b{font-size:16px}#reads span{font-size:12.5px}#reads canvas{height:14px;margin-top:2px}#sbt{right:8px;top:8px}}
+body.big #col{height:100dvh}body.big #lab{grid-template-columns:minmax(0,1fr) 372px}body.big #reads b{font-size:28px}body.big #reads span{font-size:17px}body.big #reads div{padding:0}
+@media(prefers-reduced-motion:reduce){#stage.in canvas{animation:none}}
+</style>
 <main id="lab">
-<section id="stage" aria-label="3D қондырғы"><div id="reads"></div><div id="msg" role="status"></div><div id="hint">Тінтуірмен бұраңыз, дөңгелекпен жақындатыңыз</div><div id="lesw"><div id="lesb" hidden><b id="snm">Мырқымбай Мырқымбайұлы</b><p id="say" aria-live="polite"></p><div class="lc"><span id="sn"></span><button id="lpv">Артқа</button><button id="lpp">Кідірту</button><button id="lnx">Келесі</button><button id="lvo" hidden>Дауыс: қосулы</button><button id="lx">Аяқтау</button></div></div><button id="go1">▶ Мұғалім түсіндірсін</button><button id="mt">Мұғалімді жасыру</button></div><button id="exit">Шағын экран</button></section>
+<div id="col"><section id="stage" aria-label="3D қондырғы"><div id="msg" role="status"></div><div id="hint">Тінтуірмен бұраңыз, дөңгелекпен жақындатыңыз</div><div id="lesw"><div id="lesb" hidden><b id="snm">Мырқымбай Мырқымбайұлы</b><p id="say" aria-live="polite"></p><div class="lc"><span id="sn"></span><button id="lpv">Артқа</button><button id="lpp">Кідірту</button><button id="lnx">Келесі</button><button id="lvo" hidden>Дауыс: қосулы</button><button id="lx">Аяқтау</button></div></div><button id="go1">▶ Мұғалім түсіндірсін</button><button id="mt">Мұғалімді жасыру</button></div><div id="sbt"><button id="rs" title="Басынан бастау" aria-label="Басынан бастау"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button><button id="lt" aria-label="Жарықты сөндіру"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1 .9 1.7h5.4c0-.7.3-1.2.9-1.7A6 6 0 0 0 12 3z"/></svg></button><button id="exit">Шағын экран</button></div></section><div id="reads" aria-label="Көрсеткіштер. Басқанын график көрсетеді"></div></div>
 <aside id="panel">
 <h2 id="ttl">Жүктелуде…</h2><p id="sub"></p>
-<div id="ctr"></div><div id="acts"></div><div id="ex"></div>
+<div class="fm" id="fm"></div>
+<div id="ctr"></div><div id="acts"></div>
+<div id="lgc"><h3>Тірі график: <span id="lgt"></span></h3><canvas id="lg" aria-label="Көрсеткіштің уақытқа тәуелділігі"></canvas></div><div id="ex"></div>
 <h3>Өлшеу кестесі</h3><div class="scroll"><table id="tb"></table></div><div id="calc"></div><canvas id="gr" aria-label="Өлшеу графигі"></canvas><button class="lk" id="clr">Кестені тазалау</button>
-<details open><summary>Жұмыс барысы</summary><div class="fm" id="fm"></div><ol id="steps"></ol></details>
+<details open><summary>Жұмыс барысы</summary><ol id="steps"></ol></details>
 <details open id="fqd" hidden><summary>ҰБТ-да жиі келетін сұрақтар</summary><div id="fq"></div></details>
 <details><summary>Бақылау сұрақтары</summary><div id="quiz"></div></details>
 </aside>
 </main>
-<script src="three-lab.js?v=6873afa5"></script>
-<script>const DATA='lab-data.json?v=d5c106f6';
+<script src="three-lab.js?v=2db11653"></script>
+<script>const DATA='lab-data.json?v=0fa25d44';
 /* Қақпа: зертхана коды шифрланған, тек мұғалім код берген логинге ашылады */
 {
 const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=s=>new TextEncoder().encode(s);
