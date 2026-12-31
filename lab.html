@@ -48,6 +48,7 @@ body.lock #gps,body.lock #tabs,body.lock #lab,body.lock #full{display:none}#give
 #reads b{font-size:17px;margin-left:5px}
 #hint{position:absolute;right:12px;bottom:10px;font-size:13px;color:#33405f;background:#ffffffb8;border-radius:8px;padding:3px 9px;pointer-events:none}
 #msg{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);background:#121933;color:#fff;border-radius:11px;padding:9px 16px;font-weight:600;max-width:88%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}#msg.on{opacity:1}
+#hs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}#hs i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:#1c3fd052;box-shadow:0 0 0 2px #1c3fd0,0 2px 8px #0006}#hs i::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#fff}#hs i.h,#hs i.a{background:#ffd23e;box-shadow:0 0 0 3px #1c3fd0,0 3px 12px #0008}body.les #hs{display:none}
 #panel{overflow:auto;padding:16px 18px 40px;border-left:1px solid var(--line)}
 #sub{color:var(--mut);margin:0 0 12px;font-size:15px}
 .ct{margin:12px 0}.ct label{display:flex;justify-content:space-between;font-size:15px;font-weight:500}.ct output{font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -98,7 +99,7 @@ body.big header,body.big #gps,body.big #tabs{display:none}body.big #lab{height:1
 </aside>
 </main>
 <script src="three-lab.js?v=6873afa5"></script>
-<script>const DATA='lab-data.json?v=562e1b9f';
+<script>const DATA='lab-data.json?v=d5c106f6';
 /* Қақпа: зертхана коды шифрланған, тек мұғалім код берген логинге ашылады */
 {
 const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=s=>new TextEncoder().encode(s);
