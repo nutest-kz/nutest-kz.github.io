@@ -456,6 +456,10 @@ body.exam .foot{display:none}
 .wkd{border-top:1px solid var(--line);padding:10px 0}.wkd summary{cursor:pointer;line-height:1.5}.wkq img{max-width:100%;max-height:300px;display:block;margin:8px 0;border-radius:8px;background:#fff}.wkt{margin:10px 0;white-space:pre-line}.wka{display:grid;gap:8px}.wka div{border:1px solid var(--line);border-radius:10px;padding:9px 12px}.wka .ok{border-color:#1d8a52;background:#e3f6ea;color:#0d4a2a}.wko .ok{color:#1d8a52}
 #wkOv{position:fixed;inset:0;z-index:9000;background:var(--card,#fff);color:var(--ink);display:flex;flex-direction:column}#wkOv .wkh,#wkOv .wkf{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line)}#wkOv .wkf{border-bottom:0;border-top:1px solid var(--line);justify-content:center}#wkOv .wkh span{flex:1;color:var(--mut)}#wkOv .wkm{flex:1;overflow:auto;padding:24px 20px;font-size:clamp(20px,2.4vw,34px);line-height:1.45}#wkOv .wkq{max-width:1100px;margin:auto}#wkOv .wkq img{max-height:46vh}#wkOv .wka{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .hwg input[type=checkbox]{min-height:0;padding:0;flex:none}.wkd[open] summary .wks{display:none}
+.frI{background:linear-gradient(150deg,#16245c,#2f4fd8);color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);margin-bottom:18px}.frI h1{color:#fff;margin:0 0 10px}.frI p,.frI li{font-size:17px;line-height:1.55;color:#e6ebff}.frI b{color:#fff}.frI ul{padding-left:20px;margin:0 0 20px}.frI .btn.p{background:#fff;color:#16245c;border-color:#fff}.frI .btn:not(.p){background:transparent;color:#fff;border-color:#9db0ff}.frS{margin:0 0 6px!important;font-size:26px!important}.frS b{font-size:64px;line-height:1}
+.frH{display:flex;justify-content:space-between;margin-bottom:8px;font-size:16px}.frH span{color:var(--mut)}.frP{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:14px}.frP i{display:block;height:100%;background:#2f4fd8}.frQ{font-size:18px;line-height:1.5}.frQ img{max-width:100%;max-height:320px;display:block;margin:10px auto;background:#fff;border-radius:10px}.frO{display:grid;gap:10px;margin-top:14px}.frO button{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer}.frO button b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line)}.frO button[aria-checked=true]{border-color:#2f4fd8;background:#e8edff;color:#16245c}.frO button[aria-checked=true] b{background:#2f4fd8;color:#fff}.frN{display:flex;gap:10px;margin-top:14px}.frN .btn{flex:1}
+.frC{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0;text-decoration:none;color:#fff;background:linear-gradient(120deg,#16245c,#2f4fd8);border:0}.frC>span:first-child{flex:1;min-width:200px}.frC b{display:block;font-size:20px}.frC small{color:#dbe3ff;font-size:15px}.frC .btn{background:#fff;color:#16245c;border-color:#fff;pointer-events:none}
+.dyC{margin:0 0 12px}.dyT{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.dyT .hwt{flex:1;min-width:190px}.dyW{display:flex;gap:6px;margin-top:12px}.dyW i{flex:1;max-width:46px;text-align:center;font-style:normal;font-size:13px;padding:7px 0;border-radius:9px;background:var(--line);color:var(--mut)}.dyW i.on{background:#1d8a52;color:#fff;font-weight:700}.dyW i.td:not(.on){outline:2px solid #2f4fd8;outline-offset:-2px}.dyC details{margin-top:12px}.dyC summary{cursor:pointer;font-weight:600}.dyL{margin:10px 0 0;padding-left:26px}.dyL li{padding:6px 0}.dyL{list-style:none;padding:0!important;counter-reset:d}.dyL li{border-top:1px solid var(--line);display:flex;gap:10px;align-items:baseline;counter-increment:d}.dyL li::before{content:counter(d);color:var(--mut);min-width:20px}.dyL span{flex:1;min-width:0}.dyL em{font-style:normal;color:#1d8a52;font-size:14px}.dyL b{white-space:nowrap}.dyL .me{font-weight:700}
 /* жаңа жылдық безендіру: 15 қаңтардан кейін өзі жасырынады */
 .ny-b,.ny-g,#nySn{display:none}
 .ny .ny-b{display:block;position:relative;overflow:hidden;border-radius:20px;margin-bottom:14px;height:272px;background:#0a1647;color:#fff}
@@ -474,8 +478,8 @@ body.exam .ny-g{display:none!important}.ny main{padding-top:36px}
 </style>
 <script src="th.js?v=29443072"></script>
 <script src="m.js?v=a19ddfee"></script>
-<script src="s1.js?v=8dcaea96"></script>
-<script src="s2.js?v=303ea612"></script>
+<script src="s1.js?v=24639e61"></script>
+<script src="s2.js?v=d85b1eba"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -499,6 +503,7 @@ body.exam .ny-g{display:none!important}.ny main{padding-top:36px}
 <a class="lab-card" href="lab.html"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="3.4" fill="#fff"/></svg><span><b>3D зертхана</b><small>55 қондырғы. Мұғалім рұқсат берген оқушыларға ашық</small></span></a>
 <div class="au-stats"><div><b id="stQ">2800+</b><small>тест сұрағы</small></div><div><b id="auC">80+</b><small>контекст</small></div><div><b id="stT">50</b><small>тақырып теориясы</small></div></div>
 </div>
+<a class="card frC" id="frCard" href="#synaq"><span><b>Тегін сынақ, логинсіз</b><small>15 сұрақ. Деңгейіңді біл, әлсіз тақырыбыңды тап</small></span><span class="btn">Бастау</span></a>
 <div class="hero">
 <div class="sheet">
 <div class="stamp"><span><b>50</b><small>балл</small></span></div>
@@ -516,7 +521,7 @@ body.exam .ny-g{display:none!important}.ny main{padding-top:36px}
 <p class="sm" id="lgMsg" style="margin:8px 0 0;color:var(--red)"></p>
 <div class="reg" id="regBox">
 <p class="reg-t">Жаңа оқушысыз ба?</p>
-<p class="sm" style="margin:0 0 10px">Платформаға кіру үшін мұғалімге <b>WhatsApp арқылы міндетті түрде</b> өтінім жіберіңіз. Мұғалім сізге жеке логин мен құпиясөз береді. Логинсіз тест тапсыру мүмкін емес.</p>
+<p class="sm" style="margin:0 0 10px">Платформаға кіру үшін мұғалімге <b>WhatsApp арқылы міндетті түрде</b> өтінім жіберіңіз. Мұғалім сізге жеке логин мен құпиясөз береді. Логинсіз тек тегін сынақ ашық.</p>
 <button type="button" class="wacard" id="regOpen" style="width:100%;border:0;cursor:pointer;text-align:left;font:inherit"><span class="waic"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg></span><span class="wat"><b>Тіркелу — мұғалімге жазу</b><span>Аты-жөніңізді толтырып, WhatsApp-қа жіберіңіз</span><span class="wan">+7 700 150 80 50</span></span><span class="waar">→</span></button>
 <form id="regF" class="hidden" style="margin-top:12px">
 <label for="rgN">Аты-жөніңіз *</label><input id="rgN" autocomplete="name" placeholder="мысалы: Сапарова Айгерім" required>
@@ -567,6 +572,7 @@ body.exam .ny-g{display:none!important}.ny main{padding-top:36px}
 <section id="v-result" class="hidden"></section>
 
 <section id="v-progress" class="hidden nosel"><div id="pgBody"></div></section>
+<section id="v-synaq" class="hidden nosel"><div id="frBody"></div></section>
 <section id="v-ai" class="hidden"><div id="aiBody"></div></section>
 <section id="v-cab" class="hidden nosel"><h1>Менің кабинетім</h1><p class="mut" style="margin-top:0">Үй тапсырмасы, күннің тапсырмасы, қателерім, әлсіз тақырыптарым және топтағы рейтинг.</p><div id="cabBody"></div></section>
 <section id="v-theory" class="hidden nosel">
@@ -1249,8 +1255,8 @@ const isPhone=()=>/Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent)||
 const fmtD=d=>new Date(d).toLocaleString('kk-KZ',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 
 /* ---------- navigation ---------- */
-const views=['home','progress','ai','cab','test','result','theory','formulas','teacher','tw'];
-function show(v){if(!views.includes(v))v='home';if(v==='teacher'&&!isT)v='home';if(v==='tw'&&!ls.get('nu-tw',''))v='home';if(!TS&&v==='progress')setTimeout(()=>window.nuProg&&window.nuProg(),0);if(!TS&&v==='ai')setTimeout(()=>window.nuAI&&window.nuAI(),0);if(v==='test'&&!TS)v='home';if(v==='result'&&!lastRes)v='home';
+const views=['home','synaq','progress','ai','cab','test','result','theory','formulas','teacher','tw'];
+function show(v){if(!views.includes(v))v='home';if(v==='teacher'&&!isT)v='home';if(v==='tw'&&!ls.get('nu-tw',''))v='home';if(!TS&&v==='progress')setTimeout(()=>window.nuProg&&window.nuProg(),0);if(!TS&&v==='synaq')setTimeout(()=>window.nuFree&&window.nuFree(),0);if(!TS&&v==='ai')setTimeout(()=>window.nuAI&&window.nuAI(),0);if(v==='test'&&!TS)v='home';if(v==='result'&&!lastRes)v='home';
  if(TS&&v!=='test')v='test';
  views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));document.body.classList.toggle('exam',v==='test');
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0)}
@@ -1268,7 +1274,7 @@ $('mNo').onclick=()=>{$('modal').classList.remove('on')};$('mYes').onclick=()=>{
 /* ---------- login ---------- */
 function who(){if(sess)return sess;if(isT)return{l:'teacher',n:'Мұғалім (сынақ)',c:'—',t:1};return null}
 function renderFixBan(){const el=$('fixBan');if(!el)return;const w=who();let n=0;try{n=w&&!w.t&&window.errList?window.errList().length:0}catch(e){}el.innerHTML=n?`<div class="card fixc" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><div style="flex:1;min-width:200px"><b>❌ Түзетілмеген қателерің: ${n}</b><div class="sm">Қателермен жұмыс жаса — әр дұрыс жауап рейтингке ұпай қосады.</div></div><a class="btn p" href="#cab">Қателерді түзету →</a></div>`:''}
-function renderMe(){try{renderFixBan()}catch(e){}try{window.nuHomeUp&&window.nuHomeUp()}catch(e){}const w=who();$('loginCard').classList.toggle('hidden',!!w);$('meCard').classList.toggle('hidden',!w);$('afterLogin').classList.toggle('hidden',!w);
+function renderMe(){try{renderFixBan()}catch(e){}try{window.nuHomeUp&&window.nuHomeUp()}catch(e){}{const c=$('frCard');if(c)c.classList.toggle('hidden',!!who())}const w=who();$('loginCard').classList.toggle('hidden',!!w);$('meCard').classList.toggle('hidden',!w);$('afterLogin').classList.toggle('hidden',!w);
  $('phoneNote').classList.add('hidden');
  if(w){$('meName').textContent=w.n;$('meCls').textContent=(w.c&&w.c!=='—'?w.c+' сынып · ':'')+'логин: '+w.l;$('logout').classList.toggle('hidden',!!w.t&&!w.tw)}}
 ['lgN','lgL','lgP'].forEach(id=>$(id).addEventListener('focus',()=>setTimeout(()=>{try{$('lgB').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},350)));
@@ -1639,7 +1645,7 @@ window.nuTrack=function(rev,t){window.NU_EXTRA={qk:rev.map(r=>qKey(r.q)),wq:rev.
   if(r.g<r.mx){const e=E[k]||{n:0};e.n++;e.d=Date.now();e.t=q.t;e.sb=q.sb||'';E[k]=e}
   else if(E[k]&&(t.mode==='err'||E[k].d<t.startT))delete E[k]});
  ls.set('nu-err',E);ls.set('nu-sbst',st);
- if(t.mode==='day'){const D=ls.get('nu-day',{});D[today()]=1;ls.set('nu-day',D)}
+ if(t.mode==='day'&&rev.every(r=>(r.a||[]).length)){const D=ls.get('nu-day',{});D[today()]=1;ls.set('nu-day',D)}
  try{renderCab()}catch(e){}};
 
 /* ---------- 1. Карточкалар (тек «Теория» бөлімінде) ---------- */
@@ -1677,8 +1683,8 @@ function daySet(){const d=today();let s=0;for(const c of d)s=(s*31+c.charCodeAt(
  const pool=noCtx().filter(q=>q.k==='s'&&!String(q.id).startsWith('b'));const by={1:[],2:[],3:[]};pool.forEach(q=>(by[q.lv]||by[2]).push(q));
  const pick=(arr,n)=>{const a=arr.slice(),o=[];while(o.length<n&&a.length){o.push(a.splice(Math.floor(rnd()*a.length),1)[0])}return o};
  const out=[];const topics=Object.keys(T);
- // әр тақырыптан аралас: 4 қиын, 3 орта, 3 жеңіл
- [[3,4],[2,3],[1,3]].forEach(([l,n])=>{const arr=by[l];const used=new Set();for(let i=0;i<n;i++){const tp=topics[Math.floor(rnd()*topics.length)];let c=arr.filter(q=>q.t===tp&&!used.has(q));if(!c.length)c=arr.filter(q=>!used.has(q));const q=pick(c,1)[0];if(q){used.add(q);out.push(q)}}});
+ // аралас: 1 қиын, 2 орта, 2 жеңіл, тақырыптары қайталанбайды
+ [[3,1],[2,2],[1,2]].forEach(([l,n])=>{const arr=by[l];const used=new Set();for(let i=0;i<n;i++){const tl=topics.filter(t=>!out.some(z=>z.t===t)),tp=(tl.length?tl:topics)[Math.floor(rnd()*(tl.length||topics.length))];let c=arr.filter(q=>q.t===tp&&!used.has(q));if(!c.length)c=arr.filter(q=>!used.has(q));const q=pick(c,1)[0];if(q){used.add(q);out.push(q)}}});
  return out}
 function streak(){const D=ls.get('nu-day',{});let n=0;const d=new Date();if(!D[today()])d.setDate(d.getDate()-1);
  for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(D[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
@@ -1700,7 +1706,7 @@ function renderCab(){const box=$('cabBody');if(!box)return;const w=who();
  html+=`<div class="card"><div class="sm" style="margin-bottom:6px"><b>🔑 Тапсырма коды</b> — мұғалім берген кодты жазып, «Қосу» басыңыз</div><div class="row" style="align-items:center;flex-wrap:nowrap"><input id="hwCodeIn" placeholder="мысалы: mech-pow-30-1-0212" autocapitalize="off" autocomplete="off" style="flex:1;min-width:0"><button class="btn p" id="hwCodeB">Қосу</button></div><div class="sm" id="hwCodeM" style="margin-top:6px"></div></div>`;
  // күннің тапсырмасы
  const dd=ls.get('nu-day',{})[today()],sk=streak();
- html+=`<h2>☀️ Күннің тапсырмасы</h2><div class="card hwc ${dd?'ok':''}"><div style="flex:1"><b>Бүгінгі 10 сұрақ</b><div class="sm mut">Барлық тақырыптан аралас · әр күні жаңа сұрақтар · барлық оқушыға бірдей</div><div class="sm" style="margin-top:4px">${dd?'✅ Бүгін орындалды':'Әлі орындалмады'} · 🔥 ${sk} күн қатарынан</div></div><button class="btn p" id="cabDay">${dd?'Қайта тапсыру':'Бастау'}</button></div>`;
+ html+=`<h2>☀️ Күннің 5 есебі</h2><div class="card hwc ${dd?'ok':''}"><div style="flex:1"><b>Бүгінгі 5 есеп</b><div class="sm mut">Барлық тақырыптан аралас · әр күні жаңа сұрақтар · барлық оқушыға бірдей</div><div class="sm" style="margin-top:4px">${dd?'✅ Бүгін орындалды':'Әлі орындалмады'} · 🔥 ${sk} күн қатарынан</div></div><button class="btn p" id="cabDay">${dd?'Қайта тапсыру':'Бастау'}</button></div>`;
  // қателерім (тек оқушыларға)
  if(!w.t){ const E=errList();
  html+=repHTML();html+=`<h2>❌ Қателерім</h2><div class="card"><p style="margin:0 0 10px">Тесттерде қате жауап берген сұрақтарың осында жиналады. Дұрыс жауап берсең, тізімнен өшеді.</p><div class="row" style="align-items:center"><b style="font-size:26px">${E.length}</b><span class="mut">сұрақ</span><button class="btn p" id="cabErr" ${E.length?'':'disabled'} style="margin-left:auto">Қателерді қайта тапсыру${E.length?' ('+Math.min(10,E.length)+')':''}</button></div>
@@ -1892,7 +1898,7 @@ const hwSet=L=>{pub.hw=hwMerge(NU_HW.concat(L||[]))};
 let hwAt=0;
 async function hwLoad(f){const w=who();if(!w||!/^https?:$/.test(location.protocol)||(!f&&Date.now()-hwAt<3e5))return;hwAt=Date.now();try{const d=await PLUS({a:'hw'});if(d&&d.ok){ls.set('nu-hwl',{list:d.list});hwSet(d.list);if(!TS){try{renderCab()}catch(e){}hwHome()}}}catch(e){hwAt=0}}
 const hwNow=()=>{const w=who();if(!w||w.t)return[];const g=myGroup();return hwMerge(pub.hw).filter(h=>h.g===g&&h.due>=today()&&hwDone(h)<h.times).sort((a,b)=>a.due.localeCompare(b.due))};
-function hwHome(){const b=$('hwHome');if(!b)return;const L=hwNow(),R=repDue();b.innerHTML=L.slice(0,3).map(h=>`<div class="card hwh"><div class="hwt"><b>Үй тапсырмасы: ${esc(hwName(h))}</b><div class="sm mut">${h.t==='ubt'?'':h.n+' сұрақ, '}${hwDone(h)} / ${h.times} орындалды · ${esc(kzTo(h.due))}${h.note?' · '+esc(h.note):''}</div></div><button class="btn p" data-hwgo="${esc(h.id)}">Бастау</button></div>`).join('')+(R.length?`<div class="card hwh"><div class="hwt"><b>Қайталау уақыты келді: ${R.length} есеп</b><div class="sm mut">Бұрын қателескен есептеріңнің ұқсасы</div></div><button class="btn" data-rep="1">Қайталау</button></div>`:'')}
+function hwHome(){const b=$('hwHome');if(!b)return;const L=hwNow(),R=repDue(),op=b.querySelector('.dyC details')&&b.querySelector('.dyC details').open;b.innerHTML=L.slice(0,3).map(h=>`<div class="card hwh"><div class="hwt"><b>Үй тапсырмасы: ${esc(hwName(h))}</b><div class="sm mut">${h.t==='ubt'?'':h.n+' сұрақ, '}${hwDone(h)} / ${h.times} орындалды · ${esc(kzTo(h.due))}${h.note?' · '+esc(h.note):''}</div></div><button class="btn p" data-hwgo="${esc(h.id)}">Бастау</button></div>`).join('')+(R.length?`<div class="card hwh"><div class="hwt"><b>Қайталау уақыты келді: ${R.length} есеп</b><div class="sm mut">Бұрын қателескен есептеріңнің ұқсасы</div></div><button class="btn" data-rep="1">Қайталау</button></div>`:'')+dayCard();if(op)b.querySelector('.dyC details').open=true}
 function hwGo(id){const h=hwMerge(pub.hw).find(x=>x.id===id);if(!h)return;if(h.t==='ubt'){start('ubt');return}
  const p=noCtx().filter(q=>q.t===h.t&&(!h.sb||sbM(q,h.sb)));const m=pickLv(p.filter(q=>q.k!=='s'),Math.round(h.n*0.25));const qs=pickLv(p.filter(q=>q.k==='s'),h.n-m.length).concat(m);
  startCustom({mode:'hw',t:h.t,sb:h.sb,hw:h.id,qs})}
@@ -1911,7 +1917,7 @@ window.nuTrack=function(rev,t){const E0=ls.get('nu-err',{});trk0(rev,t);const k=
     if(r.g===r.mx){if(e.s>=1){delete R[o];delete E[o]}else{R[o]={s:1,at:n+7*DAY};if(E0[o])E[o]=E0[o]}}else R[o]={s:0,at:n+3*DAY}});ls.set('nu-err',E)}
   else rev.forEach(r=>{if(r.g<r.mx)R[qKey(r.q)]={s:0,at:n+3*DAY}});
   ls.set(k,R)}
- missAdd(rev,t);try{hwHome();renderCab()}catch(e){}};
+ missAdd(rev,t);if(t.mode==='day')setTimeout(dayPost,300);try{hwHome();renderCab()}catch(e){}};
 const repHTML=()=>{const R=repAll(),K=Object.keys(R);if(!K.length)return'';const n=Date.now(),D=repDue().length,nx=K.map(k=>R[k].at).filter(a=>a>n).sort((a,b)=>a-b)[0];
  return`<h2>Қателерді қайталау</h2><div class="card hwc ${D?'':'ok'}"><div style="flex:1"><b>${D?'Бүгін қайталайтын есеп: '+D:'Бүгін қайталайтын есеп жоқ'}</b><div class="sm mut">Қателескен есебіңнің ұқсасы 3 күннен кейін, оны дұрыс шығарсаң, тағы 7 күннен кейін келеді. Екеуін де дұрыс шығарсаң, тізімнен кетеді.</div><div class="sm" style="margin-top:4px">Тізімде барлығы: ${K.length}${!D&&nx?' · келесісі '+esc(kzD(new Date(nx))):''}</div></div>${D?`<button class="btn p" data-rep="1">Бастау${D>10?' (10)':''}</button>`:''}</div>`};
 
@@ -1922,11 +1928,47 @@ let mBusy=0;async function missGo(){if(mBusy||!/^https?:$/.test(location.protoco
 setInterval(()=>{if(!TS)missGo()},45000);
 
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-hwgo]');if(a){hwGo(a.dataset.hwgo);return}if(e.target.closest&&e.target.closest('[data-rep]'))repGo()});
-const plusTick=()=>{if(TS)return;const h=location.hash;if(!h||h==='#home'||h==='#cab')hwLoad()};
+const plusTick=()=>{if(TS)return;const h=location.hash;if(!h||h==='#home'||h==='#cab'){hwLoad();dayPost()}};
 window.addEventListener('hashchange',()=>setTimeout(()=>{plusTick();if(!TS&&(!location.hash||location.hash==='#home'))hwHome()},50));setTimeout(plusTick,800);setInterval(plusTick,60000);
 window.nuHomeUp=()=>{hwHome();setTimeout(plusTick,0)};
-window.NUP={PLUS,kzTo,hwName,hwRow,hwEnd,hwCode,qKey,today,kzD,T,SUBN,SUBV,bank,tx};
+window.NUP={PLUS,FX,kzTo,hwName,hwRow,hwEnd,hwCode,qKey,today,kzD,T,SUBN,SUBV,bank,tx};
 setTimeout(()=>{try{hwHome();if(location.hash==='#cab')renderCab()}catch(e){}},0);
+
+/* ================= Логинсіз тегін сынақ ================= */
+const FRW={mech:4,mol:3,el:4,osc:2,opt:1,atom:1};let FT=null;
+const frLeft=()=>{const q=ls.get('nu-fr',{});return 3-(q.d===today()?q.n:0)};
+function frPick(){const M=ls.get('nu-frs',[]),seen=new Set(M),O=[];Object.keys(FRW).forEach(t=>{const P=shuf(noCtx().filter(q=>q.t===t&&q.k==='s'&&q.ex&&q.ex.length>12&&q.sb&&q.sb!=='rot'&&q.o.length>=4&&!q.hd)),sb={},lv={1:0,2:0,3:0},n=FRW[t],mx={1:Math.ceil(n*.4),2:Math.ceil(n*.5),3:Math.max(1,Math.floor(n*.25))};
+  const take=(f)=>{for(const q of P){if(O.filter(z=>z.t===t).length>=n)return;if(O.includes(q)||!f(q))continue;O.push(q);sb[q.sb]=1;lv[q.lv]++}};take(q=>!seen.has(qKey(q))&&!sb[q.sb]&&lv[q.lv]<mx[q.lv]);take(q=>!seen.has(qKey(q))&&lv[q.lv]<mx[q.lv]);take(()=>true)});
+ ls.set('nu-frs',O.map(qKey).concat(M).slice(0,120));return O.map(q=>({...q,ord:shuf(q.o.map((_,i)=>i))}))}
+function frDraw(){const b=$('frBody');if(!b)return;const AB='ABCDEFGH';
+ if(!FT){const n=frLeft();b.innerHTML=`<div class="frI"><h1>Физикадан тегін сынақ</h1><p>15 сұрақ. Логин де, тіркелу де керек емес. Соңында нешеуін дұрыс тапқаныңды, қай тақырыбың әлсіз екенін және қателескен есептеріңнің шығарылуын көресің.</p><ul><li>Механика, молекулалық физика, электр, тербелістер, оптика, атом</li><li>Шамамен 15 минут алады, уақыт шектеулі емес</li><li>Әр кіргенде сұрақтар басқа болады</li></ul>${n>0?'<button class="btn p" data-fr="go">Сынақты бастау</button>':'<p><b>Бүгінге 3 сынақтың бәрін тапсырдың.</b> Ертең тағы кел.</p>'}</div>`;return}
+ if(!FT.done){const q=FT.qs[FT.i],a=FT.ans[FT.i],c=FT.ans.filter(x=>x!=null).length,last=FT.i===FT.qs.length-1;
+  b.innerHTML=`<div class="frH"><b>${FT.i+1} / ${FT.qs.length}</b><span>${esc(T[q.t])}</span></div><div class="frP"><i style="width:${c/FT.qs.length*100}%"></i></div><div class="card frQ"><div class="wkt">${tx(q.q)}</div>${[].concat(q.img||[]).filter(Boolean).map(i=>`<img src="${esc(FX(i))}" alt="Есептің суреті">`).join('')}<div class="frO" role="radiogroup" aria-label="Жауап нұсқалары">${q.ord.map((o,i)=>`<button role="radio" aria-checked="${a===o}" data-fo="${o}"><b>${AB[i]}</b><span>${tx(q.o[o])}</span></button>`).join('')}</div></div><div class="frN"><button class="btn" data-fr="p"${FT.i?'':' disabled'}>Алдыңғы</button><button class="btn p" data-fr="${last?'end':'n'}">${last?'Аяқтау':a==null?'Өткізіп жіберу':'Келесі'}</button></div>`;return}
+ const R=FT.qs.map((q,i)=>({q,a:FT.ans[i],ok:FT.ans[i]===q.a[0]})),s=R.filter(x=>x.ok).length,by={};R.forEach(x=>{const z=by[x.q.t]=by[x.q.t]||[0,0];z[0]+=x.ok;z[1]++});
+ const W=Object.keys(by).filter(t=>by[t][0]<by[t][1]).sort((x,y)=>by[x][0]/by[x][1]-by[y][0]/by[y][1]||by[y][1]-by[x][1])[0];FT.s=s;FT.w=W;const bad=R.filter(x=>!x.ok);
+ b.innerHTML=`<div class="frI frR"><p class="frS"><b>${s}</b> / ${R.length}</p><h1>${s>=13?'Өте жақсы нәтиже!':s>=9?'Негізің бар, енді бекіту керек':s>=5?'Бастамасы бар, жүйелі дайындық керек':'Бәрі алда, негізінен бастаймыз'}</h1>${W?`<p>Ең әлсіз тақырыбың: <b>${esc(T[W])}</b>, ${by[W][1]} сұрақтан ${by[W][0]} дұрыс.</p>`:'<p>Барлық сұраққа дұрыс жауап бердің.</p>'}<div class="row"><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/77001508050?text=${encodeURIComponent(`Сәлеметсіз бе! NU-TEST тегін сынағынан ${s}/${R.length} жинадым.${W?' Әлсіз тақырыбым: '+T[W]+'.':''} Курсқа жазылғым келеді.`)}">Курсқа жазылу (WhatsApp)</a><button class="btn" data-fr="sh">Досыма жіберу</button></div></div>
+ <div class="card"><h3 style="margin-top:0">Тақырыптар бойынша</h3>${Object.keys(FRW).map(t=>{const p=by[t][0]/by[t][1];return`<div class="wkb"><span>${esc(T[t])}</span><i><u class="${p>=.75?'g':p>=.5?'y':'r'}" style="width:${Math.max(3,p*100)}%"></u></i><b>${by[t][0]}/${by[t][1]}</b></div>`}).join('')}</div>
+ ${bad.length?`<h2>Қателескен есептерің</h2><div class="card">${bad.map(x=>`<details class="wkd"><summary><b class="pc r">${esc(T[x.q.t])}</b> <span class="wks">${tx(x.q.q)}</span></summary><div class="wkt">${tx(x.q.q)}</div>${[].concat(x.q.img||[]).filter(Boolean).map(i=>`<img src="${esc(FX(i))}" alt="Есептің суреті" style="max-width:100%;max-height:260px;background:#fff;border-radius:8px">`).join('')}<p class="sm">${x.a==null?'Жауап берілмеген':'Сенің жауабың: '+tx(x.q.o[x.a])}</p><p><b>Дұрысы: ${tx(x.q.o[x.q.a[0]])}</b></p><div class="expl">${tx(x.q.ex)}</div></details>`).join('')}</div>`:''}
+ <div class="row" style="margin-top:16px">${frLeft()>0?'<button class="btn" data-fr="go">Басқа сұрақтармен қайта тапсыру</button>':''}<a class="btn" href="#home">Басты бет</a></div>`}
+function frEnd(){FT.done=1;const q=ls.get('nu-fr',{}),n=(q.d===today()?q.n:0)+1;ls.set('nu-fr',{d:today(),n});frDraw();scrollTo(0,0);if(/^https?:$/.test(location.protocol))PLUS({a:'free',s:FT.s}).catch(()=>{})}
+document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-fo]');if(o&&FT&&!FT.done){FT.ans[FT.i]=+o.dataset.fo;frDraw();return}
+ const b=e.target.closest&&e.target.closest('[data-fr]');if(!b)return;const k=b.dataset.fr;
+ if(k==='go'){if(frLeft()<1)return;const qs=frPick();FT={qs,i:0,ans:qs.map(()=>null)}}else if(k==='p')FT.i--;else if(k==='n')FT.i++;else if(k==='end'){const m=FT.ans.filter(x=>x==null).length;if(m){ask(`${m} сұраққа жауап берілмеді. Аяқтайсың ба?`,frEnd);return}frEnd();return}
+ else if(k==='sh'){const t=`NU-TEST тегін сынағынан ${FT.s}/${FT.qs.length} жинадым. Сен ше?`,u='https://nutest-kz.github.io/#synaq';if(navigator.share)navigator.share({text:t,url:u}).catch(()=>{});else navigator.clipboard.writeText(t+' '+u).then(()=>{b.textContent='Көшірілді'}).catch(()=>{});return}
+ frDraw();scrollTo(0,0)});
+window.nuFree=()=>{if(FT&&FT.done)FT=null;frDraw()};
+
+/* ================= Күннің 5 есебі: топтағы тізім ================= */
+const gpOf=()=>{const g=myGroup();return(GROUPS.find(x=>x[0]===g)||[])[1]||''};
+const dayDone=()=>!!ls.get('nu-day',{})[today()];
+let dayB=ls.get('nu-dayb',null),dayAt=0;
+async function dayPost(){const w=who();if(!w||w.t||!/^https?:$/.test(location.protocol))return;const k='nu-dayp:'+w.l,g=gpOf();if(!g)return;
+ try{if(dayDone()&&ls.get(k,'')!==today()){const d=await PLUS({a:'day',l:w.l,g,n:w.n});if(d.ok){ls.set(k,today());dayB={g,b:d.b,d:today()}}}else if(Date.now()-dayAt>3e5){dayAt=Date.now();const d=await PLUS({a:'dayget',g});if(d.ok)dayB={g,b:d.b,d:today()}}else return;ls.set('nu-dayb',dayB);if(!TS)hwHome()}catch(e){}}
+const dayList=(B,me)=>`<ol class="dyL">${B.slice(0,40).map(x=>`<li class="${x[0]===me?'me':''}"><span>${esc(x[0])}</span><em>${x[2]?'бүгін орындады':''}</em><b>${x[1]} күн</b></li>`).join('')}</ol>`;
+function dayCard(){const w=who();if(!w)return'';const ok=dayDone(),n=streak(),B=dayB&&dayB.d===today()&&dayB.g===gpOf()?dayB.b:[],c=B.filter(x=>x[2]).length;
+ const wk=[6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return`<i class="${ls.get('nu-day',{})[k]?'on':''}${i?'':' td'}">${['Жс','Дс','Сс','Ср','Бс','Жм','Сн'][d.getDay()]}</i>`}).join('');
+ return`<div class="card dyC ${ok?'ok':''}"><div class="dyT"><div class="hwt"><b>${ok?'Бүгінгі 5 есеп орындалды':'Күннің 5 есебі'}</b><div class="sm mut">${n?`Қатарынан ${n} күн.`:''} ${ok?'Ертең жаңасы шығады.':n?'Бүгін орындасаң, жалғасады.':'5 минут алады. Күн сайын шығар, қатарынан күн саны өседі.'}</div></div>${ok?'':'<button class="btn p" data-day="1">Бастау</button>'}</div><div class="dyW" aria-label="Соңғы 7 күн">${wk}</div>${B.length?`<details><summary>Тобымыз: бүгін ${c} оқушы орындады</summary>${dayList(B,w.n)}</details>`:''}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-day]'))startCustom({mode:'day',t:'Күннің тапсырмасы',qs:daySet()})});
 
 /* ---------- мұғалім: үй тапсырмасы, ҰБТ күні, рейтинг ---------- */
 function renderHwT(){const box=$('hwT');if(!box||!isT)return;
@@ -2415,9 +2457,9 @@ function drawHw(){const b=$('twHwL');if(!b)return;drawHwF();$('hwMs').textConten
 /* көшіру */
 async function cpy(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Көшірілді'}catch(e){window.prompt('Мәтінді көшіріп алыңыз:',t)}setTimeout(()=>{b.textContent=o},1800)}
 /* ---- топтың әлсіз жері ---- */
-async function msGet(){try{MS=auth_(await X().PLUS({a:'missget',tk:tok()})).m}catch(e){MS=MS||{err:1}}drawWk()}
+let DB={},FR=null;async function msGet(){const gp0=(GROUPS.find(x=>x[0]===$('wkG').value)||[])[1];Promise.all([X().PLUS({a:'dayget',g:gp0}),X().PLUS({a:'freeget',tk:tok()})]).then(([d,f])=>{if(d.ok)DB[gp0]=d.b;if(f.ok)FR=f.f;drawWk()}).catch(()=>{});try{MS=auth_(await X().PLUS({a:'missget',tk:tok()})).m}catch(e){MS=MS||{err:1}}drawWk()}
 const monOf=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7-7*n);return d};
-function qBody(q,open){const L='ABCDEFGH';return`<div class="wkq">${[].concat(q.img||[]).map(i=>`<img src="${e_(i)}" alt="">`).join('')}<div class="wkt">${X().tx(q.q)}</div>${q.k==='c'?`<ol class="wko">${q.L.map((l,i)=>`<li>${X().tx(l)}${open?' <b class="ok">'+X().tx(q.o[q.a[i]])+'</b>':''}</li>`).join('')}</ol>${open?'':`<p class="mut">${q.o.map(x=>X().tx(x)).join('; ')}</p>`}`:`<div class="wka">${q.o.map((o,i)=>`<div class="${open&&q.a.includes(i)?'ok':''}"><b>${L[i]}</b> ${X().tx(o)}</div>`).join('')}</div>`}${open&&q.ex?`<div class="expl"><b>Шығарылу жолы</b><br>${X().tx(q.ex)}</div>`:''}</div>`}
+function qBody(q,open){const L='ABCDEFGH';return`<div class="wkq">${[].concat(q.img||[]).filter(Boolean).map(i=>`<img src="${e_(X().FX(i))}" alt="">`).join('')}<div class="wkt">${X().tx(q.q)}</div>${q.k==='c'?`<ol class="wko">${q.L.map((l,i)=>`<li>${X().tx(l)}${open?' <b class="ok">'+X().tx(q.o[q.a[i]])+'</b>':''}</li>`).join('')}</ol>${open?'':`<p class="mut">${q.o.map(x=>X().tx(x)).join('; ')}</p>`}`:`<div class="wka">${q.o.map((o,i)=>`<div class="${open&&q.a.includes(i)?'ok':''}"><b>${L[i]}</b> ${X().tx(o)}</div>`).join('')}</div>`}${open&&q.ex?`<div class="expl"><b>Шығарылу жолы</b><br>${X().tx(q.ex)}</div>`:''}</div>`}
 function drawWk(){const b=$('twWk');if(!b||!TW.data)return;const g=$('wkG').value,n=+$('wkW').value,mo=monOf(n),a=mo.getTime(),z=a+7*864e5,gp=(GROUPS.find(x=>x[0]===g)||[])[1],k=mo.getFullYear()+String(mo.getMonth()+1).padStart(2,'0')+String(mo.getDate()).padStart(2,'0');
  const R0=TW.data.rows.filter(r=>r[1]===g&&r[0]>=a&&r[0]<z),R=R0.filter(r=>r[5]>0),TT={};R.forEach(r=>topR(r[9]).forEach(([t,s,x])=>{const o=TT[t]=TT[t]||[0,0];o[0]+=s;o[1]+=x}));
  const M=MS&&MS[k]&&MS[k][gp],S=M?Object.entries(M.s).filter(x=>x[1][1]>=5&&X().SUBN[x[0]]).map(([s,v])=>[X().SUBN[s],v[0],v[1]]):[];
@@ -2425,7 +2467,9 @@ function drawWk(){const b=$('twWk');if(!b||!TW.data)return;const g=$('wkG').valu
  const B={};if(M)X().bank().forEach(q=>{B[X().qKey(q)]=q});wkQ=M?Object.entries(M.q).filter(x=>B[x[0]]).sort((p,q)=>q[1]-p[1]).slice(0,10).map(x=>({q:B[x[0]],c:x[1]})):[];
  b.innerHTML=(R.length?`<p class="sm mut" style="margin:0 0 12px">${R.length} тест, ${new Set(R.map(r=>r[3])).size} оқушы${R0.length>R.length?`. Бастап, 0 ұпаймен шығып кеткен ${R0.length-R.length} тест есепке алынбады`:''}</p><h3>Тақырыптар</h3>${bar(Object.entries(TT).map(([t,v])=>[t,v[0],v[1]]))||'<p class="mut">Дерек жоқ.</p>'}`:'<p class="mut">Бұл аптада топ тест тапсырмаған.</p>')
  +(S.length?`<h3>Бөлімдер, әлсізінен бастап</h3>${bar(S)}`:'')
- +`<h3>Ең көп қателескен есептер</h3>`+(wkQ.length?`<button class="btn p" data-wkb="0" style="margin-bottom:12px">Тақтаға шығару</button>`+wkQ.map((x,i)=>`<details class="wkd"><summary><span class="pc r">${x.c} қате</span> <span class="wks">${e_(String(x.q.q).slice(0,110))}${String(x.q.q).length>110?'…':''}</span></summary>${qBody(x.q,true)}</details>`).join(''):`<p class="mut" style="margin:0">${MS&&MS.err?'Байланыс болмады. «Жаңарту» басыңыз.':'Әзірге есеп жиналмаған. Оқушылар енді тапсырған тесттерден бастап осында түседі.'}</p>`)}
+ +`<h3>Ең көп қателескен есептер</h3>`+(wkQ.length?`<button class="btn p" data-wkb="0" style="margin-bottom:12px">Тақтаға шығару</button>`+wkQ.map((x,i)=>`<details class="wkd"><summary><span class="pc r">${x.c} қате</span> <span class="wks">${e_(String(x.q.q).slice(0,110))}${String(x.q.q).length>110?'…':''}</span></summary>${qBody(x.q,true)}</details>`).join(''):`<p class="mut" style="margin:0">${MS&&MS.err?'Байланыс болмады. «Жаңарту» басыңыз.':'Әзірге есеп жиналмаған. Оқушылар енді тапсырған тесттерден бастап осында түседі.'}</p>`)
+ +`<h3>Күннің 5 есебі: кім қатарынан неше күн</h3>${(DB[gp]||[]).length?`<table class="twt"><tr><th>Оқушы</th><th>Қатарынан</th><th>Барлығы</th><th>Бүгін</th></tr>${DB[gp].map(x=>`<tr><td>${e_(x[0])}</td><td><b>${x[1]}</b> күн</td><td>${x[3]}</td><td>${x[2]?'орындады':''}</td></tr>`).join('')}</table>`:'<p class="mut">Бұл топта әлі ешкім орындаған жоқ.</p>'}`
+ +(FR&&FR[k]?`<h3>Логинсіз тегін сынақ</h3><p style="margin:0">Бұл аптада ${FR[k][0]} рет тапсырылды, орташа ${(FR[k][1]/FR[k][0]).toFixed(1).replace('.',',')} / 15.</p>`:'')}
 const topR=s=>String(s||'').split(';').map(x=>x.match(/^\s*(.+?):\s*([\d.]+)\s*\/\s*([\d.]+)/)).filter(Boolean).map(m=>[m[1],+m[2],+m[3]]);
 function wkBoard(){let o=$('wkOv');if(!wkQ.length){if(o)o.remove();return}if(!o){o=document.createElement('div');o.id='wkOv';document.body.appendChild(o)}const x=wkQ[wkI];
  o.innerHTML=`<div class="wkh"><b>${wkI+1} / ${wkQ.length}</b><span>${x.c} оқушы қателескен</span><button class="btn" data-wkc="x">Жабу</button></div><div class="wkm">${qBody(x.q,wkA)}</div><div class="wkf"><button class="btn" data-wkc="p"${wkI?'':' disabled'}>Алдыңғы</button><button class="btn p" data-wkc="a">${wkA?'Жауабын жасыру':'Жауабын көрсету'}</button><button class="btn" data-wkc="n"${wkI<wkQ.length-1?'':' disabled'}>Келесі</button></div>`}
@@ -2449,7 +2493,7 @@ $('v-tw').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-wkb]')){wkI=0;wkA=false;wkBoard()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wkc]');if(!b)return;const c=b.dataset.wkc;if(c==='x'){$('wkOv').remove();return}if(c==='a')wkA=!wkA;else{wkI=Math.max(0,Math.min(wkQ.length-1,wkI+(c==='n'?1:-1)));wkA=false}wkBoard()});
 document.addEventListener('keydown',e=>{if(!$('wkOv'))return;if(e.key==='Escape')$('wkOv').remove();else if(e.key==='ArrowRight'&&wkI<wkQ.length-1){wkI++;wkA=false;wkBoard()}else if(e.key==='ArrowLeft'&&wkI){wkI--;wkA=false;wkBoard()}});
-['wkG','paG'].forEach(i=>{$(i).innerHTML=GN.map(g=>`<option>${e_(g)}</option>`).join('')});$('wkG').onchange=$('wkW').onchange=drawWk;$('paG').onchange=$('paD').onchange=()=>{pGrp='';drawPar()};
+['wkG','paG'].forEach(i=>{$(i).innerHTML=GN.map(g=>`<option>${e_(g)}</option>`).join('')});$('wkG').onchange=()=>{drawWk();msGet()};$('wkW').onchange=drawWk;$('paG').onchange=$('paD').onchange=()=>{pGrp='';drawPar()};
 function plusTab(t){if(t==='hw'){drawHw();if(!HW)hwGet()}if(t==='wk'){drawWk();msGet()}if(t==='par'){drawPar();if(!HW)hwGet().then(drawPar)}}
 function plusDraw(){if(TW.tab==='hw')drawHw();if(TW.tab==='wk')drawWk();if(TW.tab==='par'&&!pGrp)drawPar()}
 
